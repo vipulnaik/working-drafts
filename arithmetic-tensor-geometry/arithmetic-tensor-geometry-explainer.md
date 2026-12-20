@@ -1,6 +1,6 @@
 # Geometric tensor functionals: a plain-language explainer
 
-Human note by Vipul Naik: I discussed OpenAI's arithmetic tensor geometry framework with Claude (Opus 5.5) in a chat about another topic. We took a bit of a detour to cover this in more detail. At the end, I asked Claude to output an explainer covering the ideas in our conversation. Treat this as minutes from a chalkboard exploration.
+Human note by Vipul Naik: I discussed OpenAI's arithmetic tensor geometry framework with Claude (Opus 5.5) in a chat about another topic. We took a bit of a detour to cover this in more detail. At the end, I asked Claude to output an explainer covering the ideas in our conversation. Treat this as minutes from a chalkboard exploration. It does not meet the standards of exposition I would normally publish under my own name, but it passes the basic test of delivering more value than it costs to read, so I'm making it available.
 
 Document from Claude follows.
 
