@@ -4,7 +4,7 @@ Human note by Vipul Naik: I discussed OpenAI's arithmetic tensor geometry framew
 
 Document from Claude follows.
 
-*Informal notes from a conversation, December 2026. Not for wide circulation. Based on the introductions of OpenAI's "Arithmetic tensor geometry" (11 Dec 2026), its ERH and matrix-multiplication companions, and the directory descriptions of Alpöge's Lean development. We did not read the proofs. Statements marked (ours) are our own derivations and have not been checked against the papers.*
+*Informal notes from a conversation, December 2026. Not for wide circulation. Based on the introductions of OpenAI's "Arithmetic tensor geometry" (11 Dec 2026), its ERH and matrix-multiplication companions, and the directory descriptions of Alpöge's Lean development. Revised 27 December 2026 by Claude (Opus 5.6) after checking against the introductions and selected statements of "Arithmetic tensor geometry", "Euclidean geometry in the asymptotic spectrum of tensors" and "The matrix multiplication exponent is nine fourths". The main proofs have not been checked, and the ERH paper was not consulted for the revision. Statements marked (ours) are our own derivations.*
 
 ---
 
@@ -58,13 +58,21 @@ So it is one index j, shared by all the legs in I. It needs dim Vᵢ ≥ d for i
 - **(additive on direct sums)** writing F = Δ(all legs) · log φ when Δ(all legs) > 0, we need φ(S ⊕ T) = φ(S) + φ(T). So φ behaves like a rank: it is a homomorphism of the semiring (tensors, ⊕, ⊗) that respects restriction, a "spectral point" in Strassen's sense;
 - **(normalised)** F(D_I(d)) = Δ(I) · log d for every I and d. On the diagonal family the values are prescribed, and log d appears only because D_I(d) ⊗ D_I(e) = D_I(de).
 
-F is **not linear** in the tensor's entries and ignores nonzero scalar multiples. On D_I(d) we get φ = d^{Δ(I)/Δ(all)}, which is a fractional power of d when I is a proper subset. On general tensors there is no closed form; known examples are defined by optimisations.
+F is **not linear** in the tensor's entries and ignores nonzero scalar multiples. On D_I(d) we get φ = d^{Δ(I)/Δ(all)}, which is a fractional power of d when I is a proper subset. On general tensors there is usually no closed form: apart from flattening ranks (matrix ranks across a split of the legs), the known explicit examples are defined by optimisations.
 
-**How it is used.** rank(T) ≤ r exactly when ⟨r⟩ ≥ T, so monotonicity gives
+**How it is used.** F rules out any transformation T → S with F(S) > F(T). There are two ways to exploit this.
+
+*Large F(T) forces large rank.* rank(T) ≤ r exactly when ⟨r⟩ ≥ T, so monotonicity gives
 
 > rank(T) ≤ r ⟹ F(T) ≤ Δ(all) · log r.
 
-A large F(T) forces large rank. More generally, F rules out any transformation T → S with F(S) > F(T).
+This is the familiar use, but it is not where geometric F is strong. For the k = 3 quantum functionals of §3, φ(T) never exceeds the largest flattening rank, so the resulting rank bound is never better than the elementary one.
+
+*Small F(T) limits what T can produce.* This is the important use. If a tensor is a sum of m terms T₁, …, T_m, it is a restriction of T₁ ⊕ ⋯ ⊕ T_m, so additivity gives
+
+> F(T₁ + ⋯ + T_m) ≤ maxᵢ F(Tᵢ) + Δ(all) · log m.
+
+A sum of a few cheap terms is therefore still cheap, and cannot equal an expensive target. The arithmetic applications need exactly this "maximum plus a small error" rule. An average of log cut ranks does not satisfy it, which is why a genuine spectral point is needed (§7).
 
 ### Necessary conditions on Δ ("admissible")
 
@@ -73,13 +81,19 @@ These follow from the axioms alone:
 - **Monotone.** J ⊆ I implies Δ(J) ≤ Δ(I): restrict the extra legs to a single vector.
 - **Subadditive on overlapping sets.** If I ∩ J ≠ ∅ then Δ(I ∪ J) ≤ Δ(I) + Δ(J): from D_I(d) ⊗ D_J(d), project e_a ⊗ e_b to δ_{ab} e_a on a shared leg.
 
+These are not sufficient. Two further necessary conditions, proved in the papers:
+- **Three legs.** Δ({1,2,3}) ≤ (Δ({1,2}) + Δ({2,3}) + Δ({1,3}))/2. See §3.
+- **Four legs (nonpositive curvature).** Write d(i, j) = Δ({i, j}). For any four legs A, B, C, D, d(A,C)² + d(B,D)² ≤ d(A,B)² + d(B,C)² + d(C,D)² + d(D,A)². For example, cut a square along its two midlines and add the two cut functions. Sides get 1 and diagonals get 2, so 8 ≤ 4 fails and no F exists.
+
 ### "Geometric" Δ
 
-Choose points x₁, …, x_k in the plane, or in any Euclidean space, and set
+Choose points x₁, …, x_k in the plane and set
 
 > Δ(I) = half the perimeter of the convex hull of {xᵢ : i ∈ I}.
 
-A segment's half-perimeter is its length, and a point's is 0. This is one uniform recipe for every finite point set. **The papers' theorem: every geometric Δ has a valid F.** It is proved as a compatible family across all finite point sets at once; adding or deleting a trivial leg doesn't change values. The plane is only a convenient way to produce good set functions Δ. The real question is which Δ admit an F.
+A segment's half-perimeter is its length, and a point's is 0. In a Euclidean space of any dimension, replace half-perimeter by the **mean width** of the convex hull, normalised so that a segment gets its length; in the plane the two agree.
+
+This is one uniform recipe for every finite point set. **The papers' theorem: every geometric Δ has a valid F.** (It is Theorem 1.1 of *Euclidean geometry in the asymptotic spectrum of tensors*, and holds over every field and in every dimension.) It is proved as a compatible family across all finite point sets at once; adding or deleting a trivial leg doesn't change values. Moreover, a compatible family on a whole Euclidean space that gives each two-point set its length is forced to give the mean width on larger sets. The plane is only a convenient way to produce good set functions Δ. The real question is which Δ admit an F.
 
 ---
 
@@ -107,7 +121,8 @@ Write a, b, c for the three pair values and t = Δ({1,2,3}).
 
 - **Admissible:** max(a, b, c) ≤ t ≤ min(a+b, b+c, a+c). The triangle inequality on (a, b, c) follows from this.
 - **Geometric:** t = (a + b + c)/2 exactly. That is one equation, a codimension-one slice of the admissible region.
-- **A further necessary condition (ours).** Strassen showed that the asymptotic subrank of n × n matrix multiplication is n², and his duality theorem then forces every spectral point to satisfy **t ≤ (a + b + c)/2**. So every realisable Δ lies at or below the geometric slice, and the geometric Δ form the top boundary.
+- **A further necessary condition.** Every realisable Δ satisfies **t ≤ (a + b + c)/2**. Three wires of size n, one per pair of legs (that is, n × n matrix multiplication), restrict to a unit tensor of size n^{2−o(1)}. Monotonicity gives (2 − o(1)) · t ≤ a + b + c. This goes back to Strassen, and is a lemma in the papers. So every realisable Δ lies at or below the geometric slice, and the geometric Δ form the top boundary.
+- **A lower bound on t.** Define a₁, a₂, a₃ ≥ 0 by d(i, j) = aᵢ + aⱼ (the tangent lengths below). The nine-fourths paper proves t ≥ (a₁ + a₂ + a₃) − 1/(1/a₁ + 1/a₂ + 1/a₃), where the last term is 0 if some aᵢ = 0. At a₁ = a₂ = a₃ = 1 this says t ≥ 8/3, against the geometric value 3. We do not know whether these conditions together are sufficient.
 
 #### Collinear points (order 1, 2, 3; gaps g₁, g₂; G = g₁ + g₂)
 
@@ -120,15 +135,17 @@ Here Δ({1,2}) = g₁, Δ({2,3}) = g₂, and Δ({1,3}) = Δ(all) = G.
 #### Non-collinear points (sides d_ij, half-perimeter s)
 
 The matching functional has θ_k ∝ s − d_ij, where {i, j} is the pair not containing k. **These are the incircle tangent lengths**; they are positive exactly when the triangle is non-degenerate.
-- **Formula.** The support functional is a min over bases of a max over distributions P on the support of 2^{Σ θᵢ H(Pᵢ)}, with H the entropy of the marginals. That much is concrete, and monotonicity and multiplicativity come from entropy arguments.
-- **Full spectral-point status** for all complex tensors needs moment-polytope machinery.
+- **Formula.** The support functional is a min over bases of a max over distributions P on the support of 2^{Σ θᵢ H(Pᵢ)}, with H the entropy of the marginals. That much is concrete. Monotonicity, additivity on ⊕ and *sub*multiplicativity, φ(S ⊗ T) ≤ φ(S)φ(T), have elementary proofs.
+- **Full spectral-point status** for all complex tensors is much harder. The missing half of multiplicativity was open from 1991. It follows from the quantum functionals, which are built from moment (entanglement) polytopes, once the two are shown to coincide (arXiv:2601.21553).
 - **No triangle is easier than another.** All interior θ are handled uniformly; the equilateral case, θ = (1/3, 1/3, 1/3), is just the most symmetric.
 
 **Caveat:** for k = 3 we have checked only that the diagonal values match the known quantum functionals. Whether the papers' functionals coincide with them on all tensors is plausible but unverified.
 
-### k ≥ 4: where it is new
+### k ≥ 4: where the geometric family is new
 
-Quantum-functional Δs are modular above singletons, Δ(I) = Σ_{i∈I} θᵢ, and convex-hull half-perimeters are not. For the unit square, adjacent pairs give 1 and diagonals √2, and no θ reproduces that. So the geometric family leaves the previously known spectral points at k ≥ 4. The papers' other ingredients are the compatibility across all point sets and the arithmetic robustness of §6.
+Quantum-functional Δs are modular above singletons, Δ(I) = Σ_{i∈I} θᵢ, and convex-hull half-perimeters are not. For the unit square, adjacent pairs give 1 and diagonals √2, and no θ reproduces that: adjacent pairs summing to 1 force the two diagonals to sum to 2, not 2√2. Grouping legs before applying a quantum functional doesn't help either, since two grouped legs would have pair value 0. So the geometric family leaves the quantum functionals at k ≥ 4. The papers' other ingredients are the compatibility across all point sets and the arithmetic robustness of §6.
+
+(At k = 3 the geometric Δ are already realised by quantum functionals. *Non*-geometric spectral points at k = 3 are a separate matter: see the tripod in §4.)
 
 ---
 
@@ -154,15 +171,25 @@ So, by multiplicativity,
 > log r ≥ 2 · Σₘ wₘ log nₘ, with wₘ = (side for Vₘ)/perimeter, each wₘ ≤ 1/2.
 
 - Square matrices: r ≥ n² for every triangle. That is the trivial bound ω ≥ 2.
-- Rectangular matrices: the best choice is degenerate (collinear), weights (1/2, 1/2, 0), giving the product of the two largest dimensions. That is the classical flattening bound, max(ab, bc, ca).
+- Rectangular matrices: the best choice is degenerate (collinear), weights (1/2, 1/2, 0), giving the product of the two largest dimensions. That is the classical flattening bound, max(n₁n₂, n₂n₃, n₃n₁).
 
-**The bridge to ω (ours).** By Strassen duality the asymptotic rank of ⟨n,n,n⟩ is n^{max over spectral points of (a+b+c)/t}. Combined with §3:
+**The bridge to ω.** Any realisable Δ gives ω ≥ (a + b + c)/t. By Strassen duality the best such bound is sharp: the asymptotic rank of ⟨n,n,n⟩ is n^{max over spectral points of (a+b+c)/t}. Combined with §3:
 
-> **At k = 3, every realised Δ is geometric (on the diagonal family) if and only if ω = 2.**
+> **At k = 3, every realised Δ is geometric (on the diagonal family) if and only if ω = 2.** (The equivalence in this form is ours.)
 
-If OpenAI's ω = 9/4 holds, there are spectral points strictly below the geometric slice, with a + b + c up to (9/4)·t. The exponent of matrix multiplication measures exactly how far realisable Δs fall below the half-perimeter.
+OpenAI's theorem is ω = 9/4 over every field, so there are spectral points strictly below the geometric slice, with a + b + c up to (9/4) · t. The exponent of matrix multiplication measures exactly how far realisable Δs fall below the half-perimeter. In particular, quantum functionals, which all have a + b + c = 2t, are not all the spectral points at k = 3.
 
-**Where 9/4 actually comes from** (OpenAI, 24 Nov 2026). Not from placing three legs cleverly. The argument is that a faster algorithm would compress large trivalent tensor networks enough to make a test cheaper than it can be: deciding whether each of several word lists has all its entries distinct. The planar costs, including a "tripod" configuration of three unit arms meeting at a point, enter through companion papers on routing in such networks. There placement has real freedom, because there are many vertices.
+**Where 9/4 comes from: the tripod** (OpenAI, 24 Nov 2026). The extremal Δ is explicit. Put the three matrix slots at the tips of a tripod, three unit arms meeting at a centre, with distance measured along the arms:
+
+| | pair distances | t | (a + b + c)/t |
+|---|---|---|---|
+| equilateral triangle, side 2 | 2, 2, 2 | 3 | 2 |
+| tripod with unit arms | 2, 2, 2 | 8/3 | 6 ÷ (8/3) = 9/4 |
+
+The wires cost the same in both cases, but the index shared by all three legs is cheaper on the tripod. The three tips on their own look like an equilateral triangle; only t tells the two apart. Since Euclidean placements force t = 3 here, this is a genuinely non-Euclidean point of the spectrum. It is the only optimum on these values: scaled to t = 1, every spectral point maximising matrix multiplication has all three pair distances equal to 3/4.
+
+- **Upper bound, ω ≤ 9/4.** This was proved earlier by algorithms. It also follows from the lower bound on t in §3: the harmonic term is at most (a₁ + a₂ + a₃)/9, so t ≥ (8/9)(a₁ + a₂ + a₃) = (4/9)(a + b + c).
+- **Lower bound, ω ≥ 9/4.** This is by contradiction. If ω < 9/4, the tripod cannot occur. Its absence lets one compress large trivalent tensor networks enough to make a certain test cheaper than it can be: deciding whether each of several word lists has all its entries distinct. The routing results in the companion papers enter here.
 
 ---
 
@@ -178,7 +205,7 @@ This explains the papers' vocabulary; the authors use "GHZ" and cite Christandl�
 | restriction | local operations (SLOCC) |
 | log d | number of qubits |
 | rank across a split | bipartite entanglement (Schmidt rank) |
-| spectral point | an entanglement monotone that is additive and multiplicative |
+| spectral point | a SLOCC monotone, multiplicative under ⊗ and additive under ⊕ |
 | placement and Δ | labs in space, with entanglement priced by distribution distance |
 
 Matrix multiplication is three parties sharing pairwise Bell pairs, and a rank-r algorithm converts one GHZ state of size r into those Bell pairs by local operations. The genuinely non-quantum ingredients are the Euclidean pricing rule and §6.
@@ -187,14 +214,19 @@ Matrix multiplication is three parties sharing pairwise Bell pairs, and a rank-r
 
 ## 6. The arithmetic part, briefly
 
-The robust form (Theorem 1.1 of *Arithmetic tensor geometry*) says the bound survives approximation by tensors with an error small in Euclidean norm **and** an error divisible by a large power of 2, simultaneously. That lets the bound pass through field traces, where archimedean and p-adic information interact. Tensors then encode Stepanov-style auxiliary objects, and the functional prevents faking high multiplicity cheaply. That is the route to ERH and abc. The robust statement is technical, and its significance is only visible in those applications.
+The robust form (Theorem 1.1 of *Arithmetic tensor geometry*) says the bound survives approximation by tensors with an error small in Euclidean norm **and** an error divisible by a large power of 2, simultaneously. That lets the bound pass through field traces, where archimedean and p-adic information interact. Tensors then encode Stepanov-style auxiliary objects, and the functional prevents faking high multiplicity cheaply. The rule in §2, that a sum costs at most its largest term plus a small error, is what controls the sum over field embeddings in the trace. That is the route to ERH and abc. The robust statement is technical, and its significance is only visible in those applications.
 
 ---
 
 ## 7. What stays hard to "see"
 
-- **The formula is guessable.** By Cauchy–Crofton, half-perimeter equals the width averaged over directions; projecting onto lines gives cut costs. So averaging cut arguments over directions predicts the diagonal values. But that average (a geometric mean of cut ranks) is not additive on ⊕, and it cannot beat cuts.
-- **The content is existence.** The theorem says a genuine spectral point with these diagonal values exists, and that it is much smaller than the naive average on tensors like the little Coppersmith–Winograd tensor. There, every cut rank is d, yet φ is about d^{2/3} rather than d. Existence is a construction, not an element-wise computation.
-- **The likely open question underneath:** which set functions Δ, beyond geometric ones and cut functions, admit an F, per configuration or as compatible families? At k = 3 the answer below the geometric slice is tied to ω, as in §4.
+- **The formula is guessable.** By Cauchy–Crofton, half-perimeter equals π/2 times the width averaged over directions; the factor makes a segment come out as its length. Projecting onto lines gives cut costs. So averaging cut arguments over directions predicts the diagonal values. But that average (a geometric mean of cut ranks) is not additive on ⊕, and it cannot beat cuts.
+- **The content is existence.** The theorem says a genuine spectral point with these diagonal values exists. It can be much smaller than the naive average. Take the little Coppersmith–Winograd tensor on a triangle with half-perimeter s. Every cut rank is d, so the naive average gives d. But the tensor is a sum of three wires of size d − 1, so additivity gives
 
-*Sources:* OpenAI, *Arithmetic tensor geometry*, *The extended Riemann hypothesis for Dedekind zeta functions*, and *The matrix multiplication exponent is nine fourths* (github.com/openai/math, preprints, November–December 2026); Christandl–Vrana–Zuiddam, *Universal points in the asymptotic spectrum of tensors* (arXiv:1709.07851); *Strassen's support functionals coincide with the quantum functionals* (arXiv:2601.21553).
+  > φ ≤ Σ over sides (d − 1)^{side/s} ≤ 3 · (d − 1)^{(longest side)/s}.
+
+  For the equilateral triangle the exponent is 2/3. For a 3-4-5 triangle it is 5/6. For collinear points it is 1, and the gain disappears. The gain is asymptotic in d: for the equilateral quantum functional, φ = (3/2^{2/3}) · (d − 1)^{2/3} ≈ 1.89 · (d − 1)^{2/3}, which at d = 3 is exactly 3.
+- **The existence proof is indirect.** It does not write F down. It assumes that Euclidean spaces are realisable only up to some largest dimension, uses the resulting obstruction to compress networks, and reaches a contradiction.
+- **The likely open question underneath:** which set functions Δ admit an F, per configuration or as compatible families? Geometric ones and single cuts do, the tripod does too, and the curvature inequality in §2 rules out many others. At k = 3 the answer below the geometric slice is tied to ω, as in §4.
+
+*Sources:* OpenAI, *Arithmetic tensor geometry*, *Euclidean geometry in the asymptotic spectrum of tensors*, *The extended Riemann hypothesis for Dedekind zeta functions*, and *The matrix multiplication exponent is nine fourths* (github.com/openai/math, preprints, November–December 2026); Strassen's work on the asymptotic spectrum and support functionals (1987–1991); Christandl–Vrana–Zuiddam, *Universal points in the asymptotic spectrum of tensors* (arXiv:1709.07851); Sakabe–Doğan–Walter, *Strassen's support functionals coincide with the quantum functionals* (arXiv:2601.21553).
