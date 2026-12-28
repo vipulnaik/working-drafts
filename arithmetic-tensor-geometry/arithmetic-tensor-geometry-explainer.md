@@ -249,38 +249,135 @@ The robust form (Theorem 1.1 of *Arithmetic tensor geometry*) says the bound sur
 
 ### 8.1 One functional, one configuration: the sunflower conjecture
 
-*An exponential bound for sunflowers* (24 Nov 2026) proves the fixed-petal Erdős–Rado conjecture. For each r ≥ 3, a family of more than B_r^k sets of size at most k contains r sets whose pairwise intersections are all equal. This is the closest any of the papers comes to "fix Δ, take F, done".
+*An exponential bound for sunflowers* (24 Nov 2026) proves the fixed-petal Erdős–Rado conjecture. For each r ≥ 3, a family of more than B_r^k sets of size at most k contains r sets whose pairwise intersections are all equal. This is the closest any of the papers comes to "fix Δ, take F, done", and it is the one place where you can watch the geometry do the work.
 
-**What is fixed and what varies.** Fixed: r, one Euclidean price from (G2), and a planar placement of r *groups* of sites. Varying: the word length k, the family size N, and the alphabet.
+**What is fixed and what varies.** Fixed: r, an explicit finite set of sites in the plane, divided into r *groups*, and the Euclidean price on those sites from (G2). Varying: the word length k, the family size N, and the alphabet.
+
+**Notation.** Write δ(P) for the half-perimeter of the convex hull of a set of sites P, which is the geometric Δ of §2. Write D = δ(all sites), and w(P) = δ(P)/D for the normalised rate, so that w(all sites) = 1. Write G_P(N) for an N-valued label shared by the sites of P, the paper's name for D_P(N). Its price is w(P) · log₂ N.
+
+#### The argument in four steps
 
 **Step 1: reduce to words.** A random colouring reduces the problem to families of words of length k, losing a factor of at most k^k/k! ≤ e^k in size. In r words from a sunflower-free family, some column has a *partial repetition*, a symbol repeated but not in all r words, unless the r words are all the same.
 
-**Step 2: the accounting.** Write G_P(N) for an N-valued label shared by the sites of P (the paper's name for D_P(N)). Write w(P) for its normalised rate, Δ(P)/Δ(all sites).
-- *Start:* each group J gets an independent word from the family, so the tensor is ⊗_J G_J(N), costing Σ_J w(J) · log N.
-- *Tests:* in each column, a test checks a rule such as "if groups U and V agree, then W has their common symbol". The groups sit at different sites, so no local map can compare their symbols. A test therefore consumes an auxiliary tensor R and returns a fixed tensor Q when the rule holds, and zero when it is violated. Its *net cost* is price(R) − price(Q).
-- *End:* every r-tuple of words other than a repeated word violates some rule and is killed. What survives is one word shared by all groups: G_S(N) ⊗ Q, costing w(S) · log N.
+**Step 2: the accounting.**
+- *Start:* each group J gets an independent word from the family, so the tensor is ⊗_J G_J(N), costing Σ_J w(J) · log₂ N.
+- *Tests:* in each column, a test checks a rule of the form (U, V) → W, meaning "if groups U and V agree, then W has their common symbol". The groups sit at different sites, so no local map can compare their symbols. A test therefore consumes an auxiliary tensor R and returns a fixed tensor Q when the symbols agree, and zero when the rule is violated. Its *net cost* is price(R) − price(Q).
+- *End:* every r-tuple of words other than a repeated word violates some rule and is killed. What survives is one word shared by all the groups, G_S(N) ⊗ Q, costing w(S) · log₂ N.
 
 Monotonicity says the end costs at most the start plus the tests. This gives the paper's comparison proposition:
 
 > ρ · log₂ N ≤ k · Σ_j c_j, where ρ = w(S) − Σ_J w(J),
 
-and c_j is the net cost of the test for rule j.
+and c_j is the net cost of the test for rule j in one column.
 
-**Why ρ > 0 is possible.** In the vocabulary of §2, ρ measures the failure of additivity over *disjoint* sets. §2's subadditivity covers only overlapping sets. A single point has Δ = 0, but several separated points span positive width.
+**Step 3: the two geometric requirements.**
+- **A global gap.** We need ρ > 0. The width of everything together must exceed the sum of the groups' separate widths. In the vocabulary of §2, this is a failure of additivity over *disjoint* sets. A single point has δ = 0, but several separated points span positive width.
+- **Local gaps.** Each test compares a symbol held on a set of sites P with one held on a set T. The paper's equality-testing theorem says the cost depends on the local gap
 
-**Step 3: the placement.** Call two groups A and B the *anchors*, and the rest Z₁, …, Z_{r−2}. In each column the rules are
+  > g = w(P) + w(T) − w(P ∪ T).
 
-> (A, B) → Zᵢ, (A, Zᵢ) → B, (B, Zᵢ) → A, (Zᵢ, Zⱼ) → A,
+  - If g > 0, there is an equality filter whose net cost is at most C · w(K)² · ℓ / g, where K = P ∪ T and ℓ = log₂(2|K|). This bound is **independent of the alphabet**.
+  - If g ≤ 0, the cost per bit tends to max(0, −g), and even at g = 0 the bound grows like √b for b-bit symbols. The cost would then grow with the alphabet, and the argument would fail.
 
-which force every column to be constant or pairwise distinct. The anchors are vertical unit segments at horizontal positions 0 and 1 + η. Each Zᵢ is a single site at (t, yᵢ), close to anchor A, with t = 1/(2(r − 1)) and η = t²/4. The whole placement has half-perimeter 2 + η. Only the anchors have positive width, so
+  So the sets being compared must be *sub*additive in width: their separate widths must add up to more than the width of their union.
+
+The placement has to satisfy both requirements at once: superadditive over all the groups, but subadditive on every pair of sets that a test compares.
+
+**Step 4: count.** With all tests bounded, N ≤ 2^{k·Σc_j/ρ}. Including the colouring loss, B_r ≤ e · 2^{Σc_j/ρ}.
+
+#### The placement
+
+Call two groups A and B the *anchors*, and the rest Z₁, …, Z_{r−2}, the *satellites*. Set
+
+> t = 1/(2(r − 1)), η = t²/4, yᵢ = 1 − i/(r − 1) for 1 ≤ i ≤ r − 2.
+
+- **Anchor A**: the endpoints (0, 0) and (0, 1) of a vertical unit segment, together with the sites aᵢ = (0, yᵢ) on it.
+- **Anchor B**: the endpoints (1 + η, 0) and (1 + η, 1) of a parallel unit segment, together with the sites bᵢ = (1 + η, yᵢ).
+- **Satellite Zᵢ**: the single site (t, yᵢ), just to the right of A, at the height of aᵢ and bᵢ.
+
+```
+ A                          B
+ (0,1) ●                    ● (1+η,1)
+       |                    |
+    a₁ ●  ● Z₁ ─ ─ ─ ─ ─ ─  ● b₁      y₁ = 1 − 1/(r−1)
+       |                    |
+    a₂ ●  ● Z₂ ─ ─ ─ ─ ─ ─  ● b₂      y₂ = 1 − 2/(r−1)
+       |                    |
+ (0,0) ●                    ● (1+η,0)
+       ←t→
+       ←──────── 1+η ───────→
+```
+
+The picture is two sides of a box slightly wider than it is tall, with a column of satellites just inside the left side and spaced 2t apart vertically. That is twice their distance t from A.
+
+**The global gap.** Each anchor is a unit segment, so δ(A) = δ(B) = 1. Each satellite is a point, so δ(Zᵢ) = 0. Everything together spans the rectangle [0, 1 + η] × [0, 1], so D = 2 + η. Hence
 
 > ρ = 1 − 2/(2 + η) = η/(2 + η), which is of order r⁻².
 
-**Step 4: the hard part.** Each test needs equality filters, which compare symbols across sites. Naively, comparing two b-bit symbols costs in proportion to b, so the cost would grow with the alphabet. The paper's equality-testing theorem gives filters whose net cost in this planar placement is bounded independently of the alphabet. This takes most of the paper, through equality tests built by pairing symbols and erroneous terms reconstructed and subtracted.
+The satellites contribute nothing to Σ_J w(J). They are free to place, so long as they stay inside the rectangle.
 
-**Conclusion.** N ≤ 2^{k·Σc_j/ρ}. Including the colouring loss, B_r ≤ e · 2^{Σc_j/ρ}. The planar construction gives log B_r = O(r⁵). A second part tests whole columns at once and improves this to a polynomial in log r.
+**The rules.** In each column, the paper tests
 
-*Read:* the introduction, the comparison proposition, and the placement section. Not read: the proof of the equality-testing theorem.
+> (A, B) → Zᵢ, (A, Zᵢ) → B, (B, Zᵢ) → A, (Zᵢ, Zⱼ) → A for i < j.
+
+Together these force every column to be either constant or pairwise distinct:
+- if the anchors agree, everything agrees;
+- an anchor that agrees with a satellite forces the other anchor to agree;
+- two satellites that agree force A, and then B, to agree.
+
+Each rule uses a different feature of the geometry.
+
+1. **(A, B) → Zᵢ, the anchors agree: copy along a segment.** Read aᵢ and bᵢ. The horizontal segment from aᵢ to bᵢ passes through Zᵢ. Adding a point to a set doesn't change its width if the point lies inside the convex hull. A separate lemma turns this into a cheap copy: a label shared on P can be copied to sites Z inside the convex hull of P at net cost w(P) · log₂(|Z| + 2). So Zᵢ receives the common symbol cheaply and checks it against its own. *Geometry used:* satellites lie inside the anchors' rectangle, at the anchor sites' heights.
+
+2. **(A, Zᵢ) → B and (B, Zᵢ) → A: curvature.** For the first rule, P is Zᵢ together with the endpoints of A, and T is the endpoints of B. Adding a point at horizontal distance s from a unit segment raises its half-perimeter by
+   > (√(yᵢ² + s²) + √((1 − yᵢ)² + s²) − 1)/2 ≥ (√(1 + 4s²) − 1)/2 > s²/2 for s ≤ 1/4.
+
+   With s = t, this gives δ(P) > 1 + t²/2, while δ(T) = 1 and δ(P ∪ T) = 2 + η. So the gap is g > (t²/2 − η)/D = η/D. Choosing η = t²/4, below t²/2, is exactly what makes this positive. The rule (B, Zᵢ) → A uses distance 1 + η − t ≥ t from B, so it has an even larger gap. *Geometry used:* half-perimeter grows *quadratically* when a point moves off a segment, so a box only η wider than tall leaves a positive gap.
+
+3. **(Zᵢ, Zⱼ) → A: a thin rectangle.** P = {Zᵢ, Zⱼ} is a vertical segment of length d = |yᵢ − yⱼ| at x = t. T = {aᵢ, aⱼ} is a parallel segment of the same length at x = 0. Their union spans a d × t rectangle, so
+   > g = (d + d − (d + t))/D = (d − t)/D ≥ t/D, since d ≥ 2t.
+
+   *Geometry used:* the satellites are spaced farther apart from each other (at least 2t) than from A (exactly t). If the spacing were less than t, this gap would be negative and the test would cost a constant per bit.
+
+Every test reads at most five sites, so ℓ is bounded.
+
+#### A worked example: r = 4
+
+Two anchors and two satellites. Then t = 1/6, η = 1/144 ≈ 0.0069, D = 2 + η ≈ 2.0069, y₁ = 2/3, and y₂ = 1/3.
+
+| quantity | value | meaning |
+|---|---|---|
+| ρ = η/(2 + η) | ≈ 0.0035 | global gap: sharing one word among all four groups costs this much extra per bit |
+| width increase from Z₁ next to A | ≈ 0.030 | above t²/2 ≈ 0.014 |
+| g for (A, Z₁) → B | ≈ (0.030 − 0.0069)/D ≈ 0.011 | small but positive, so the test's cost is bounded, about 1/g |
+| width increase from Z₁ next to B (distance 1 + η − t) | ≈ 0.49 | far from B, so a large gap |
+| g for (B, Z₁) → A | ≈ 0.24 | cheap |
+| g for (Z₁, Z₂) → A, with d = 1/3 | (d − t)/D ≈ 0.083 | cheap |
+
+The bottleneck is visible here. The smallest local gap (about 0.011, for tests near A) and the global gap (about 0.0035) are both of order t², which is where the losses come from.
+
+#### Where the bound comes from
+
+The equality-filter cost is proportional to 1/g:
+- The O(r) rules pairing a satellite with an anchor have g of order η, about r⁻², so each costs O(r²).
+- The O(r²) satellite-pair rules have g of order t, about r⁻¹, so each costs O(r).
+- Copying from the anchors costs O(1) per satellite.
+
+The total cost per column is O(r³), and dividing by ρ, of order r⁻², gives
+
+> log₂ N = O(r⁵ · k), so log B_r = O(r⁵).
+
+The final exponent is a direct readout of the geometry: quadratic curvature makes both η and ρ of order t², and t is of order 1/r.
+
+#### Why it has to be Euclidean (ours)
+
+A *cut function*, rank across one fixed split of the sites, is another simple spectral point, but its widths are only 0 or 1. You can arrange ρ > 0 with it, by putting groups on both sides of the cut. But a test across the cut has g ≤ 0, so its cost grows with the alphabet. The Euclidean price lets the gaps be small, positive, and tunable through positions, because width varies continuously and *strictly convexly*. That is plausibly why slice-rank and cut-style methods reached only partial sunflower results, while this one gets an exponential bound. The paper doesn't make this comparison; it is our inference.
+
+#### The polylogarithmic bound
+
+A second part improves the dependence on r to log B_r polynomial in log r. It tests whole columns at once: symbols are shortened by masks, false agreements are cancelled, and satellites vote in two separated classes that are compared with the anchors. It uses a more elaborate placement, with anchors carrying extra copies and layers, ρ of order 1/(d√(log(2dq))), and enlargements of α = ρ/(10r). It is verified by a list of inequalities rather than a picture. We have only skimmed it.
+
+*Read:* the introduction, the comparison proposition, the definition of net cost, the equality-testing theorem and copying lemma (statements), and the placement section with its gap computations. The r = 4 numbers are our arithmetic from the paper's formulas. Not read: the proof of the equality-testing theorem, or the second part beyond its opening.
 
 ### 8.2 One planar system and a product formula: the number theory papers
 
