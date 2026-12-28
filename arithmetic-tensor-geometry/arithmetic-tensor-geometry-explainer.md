@@ -4,7 +4,7 @@ Human note by Vipul Naik: I discussed OpenAI's arithmetic tensor geometry framew
 
 Document from Claude follows.
 
-*Informal notes from a conversation, December 2026. Not for wide circulation. Based on the introductions of OpenAI's "Arithmetic tensor geometry" (11 Dec 2026), its ERH and matrix-multiplication companions, and the directory descriptions of Alpöge's Lean development. Revised 27 December 2026 by Claude (Opus 5.6) after checking against the introductions and selected statements of "Arithmetic tensor geometry", "Euclidean geometry in the asymptotic spectrum of tensors" and "The matrix multiplication exponent is nine fourths". Revised again the same day to add §8, after reading the introductions and main statements of the 9/4, ERH and sunflower papers, plus targeted passages of the Vojta and BSD papers. The main proofs have not been checked. Statements marked (ours) are our own derivations.*
+*Informal notes from a conversation, December 2026. Not for wide circulation. Based on the introductions of OpenAI's "Arithmetic tensor geometry" (11 Dec 2026), its ERH and matrix-multiplication companions, and the directory descriptions of Alpöge's Lean development. Revised 27 December 2026 by Claude (Opus 5.6) after checking against the introductions and selected statements of "Arithmetic tensor geometry", "Euclidean geometry in the asymptotic spectrum of tensors" and "The matrix multiplication exponent is nine fourths". Revised again the same day to add §8, after reading the introductions and main statements of the 9/4, ERH and sunflower papers, plus targeted passages of the Vojta and BSD papers. Revised a third time the same day to add §9, after reading the abc paper's main theorem, the abstracts of the synthetic arithmetic cohomology papers, and the statements and directory descriptions of the Alpöge–anonymous–Claude Lean edition. The main proofs have not been checked. Statements marked (ours) are our own derivations.*
 
 ---
 
@@ -306,4 +306,60 @@ The lower bound ω ≥ 9/4 uses (G1). It never cites the Euclidean existence the
 
 *Not checked for §8:* the proofs of the synchronization, sphere-price, sorting and compression results; the source of the ports dichotomy; the proof of (A); how far abc/Vojta and BSD use the movement and convexity bounds; and the circuit lower-bound papers (Hamiltonian cycle, permanent), which may use larger configurations.
 
-*Sources:* OpenAI, *Arithmetic tensor geometry*, *Euclidean geometry in the asymptotic spectrum of tensors*, *The extended Riemann hypothesis for Dedekind zeta functions*, and *The matrix multiplication exponent is nine fourths*, *An exponential bound for sunflowers*, *Vojta's conjecture and strong Bombieri–Lang*, *On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ* (github.com/openai/math, preprints, November–December 2026); Strassen's work on the asymptotic spectrum and support functionals (1987–1991); Christandl–Vrana–Zuiddam, *Universal points in the asymptotic spectrum of tensors* (arXiv:1709.07851); Sakabe–Doğan–Walter, *Strassen's support functionals coincide with the quantum functionals* (arXiv:2601.21553).
+---
+
+## 9. Context
+
+### 9.1 What "cost" means
+
+Words like "price", "cost" and "too expensive" leave the limits implicit, as "small" does in analysis. A price is the log of a spectral value, so it is a statement per copy: after taking high tensor powers, and up to o(n). The arithmetic proofs add further limits that move together. In the ERH construction:
+- the multiplicity m goes to infinity;
+- the digit count A = ⌊√(log m)⌋ is tied to m;
+- the prime scale X goes to infinity;
+- q is large but fixed, with its threshold chosen before the interval bands;
+- tensor powers sit inside the functional.
+
+"The tensor costs too much" means this whole arrangement. The sunflower proof is the exception. Its limits are hidden inside the definition of F, and the application is exact: one tensor, one placement, an inequality for each N, and an explicit B_r. This may be part of why it is the easiest application to follow.
+
+### 9.2 Constants: the effective abc bounds
+
+Essential, co-varying limits tend to produce enormous constants. The MathOverflow thread [How do Alpöge's claimed bounds for the abc conjecture compare with Mochizuki's?](https://mathoverflow.net/questions/518514/how-do-alp%C3%B6ge-s-claimed-bounds-for-the-abc-conjecture-compare-with-mochizuki-s) already compares Alpöge's ℚ bound with IUT's Fermat threshold, and compares OpenAI's constant with Alpöge's. Beyond the thread, this section:
+- checks both constants against the statements themselves: the OpenAI abc paper's main theorem, and Alpöge's Lean statement files;
+- adds the number-field and all-degree versions of Alpöge's statements, and a reading of "uniform, optimal to first order", which the thread left open;
+- points out that the IUT explicit bounds are for a weaker inequality, exponent about 3 rather than 1 + ε, so their small constants and the towers are not like for like;
+- relates the size of the constants to the limiting structure described in §9.1.
+
+From the statements themselves:
+
+| | inequality | constant | status |
+|---|---|---|---|
+| OpenAI, *The abc conjecture* | c ≤ max{tow₆(10¹⁵N), rad(abc)^{1+ε}}, with N = 1 + ⌈1/ε⌉ | tower of six 2s | paper and Lean |
+| Alpöge–anonymous–Claude, over ℚ | c ≤ tow₃(12n + 90) · rad(abc)^{1+1/(n+1)} | tower of three 2s | Lean |
+| Alpöge–anonymous–Claude, number fields | h(x) ≤ (1 + ε)(r(x) + log\|disc F\|/d) + C(d, ε) | C = 2^2^{(d+3)!^{160}(n+2)²}, so e^C on the abc constant | Lean |
+| IUT explicit (Mochizuki et al., 2022; Zhou, 2025) | log\|abc\| ≤ 3 log rad(abc) + o(log\|abc\|), roughly exponent 3 | small: 1.7·10³⁰, reduced to 400 | refereed, but rests on disputed IUT |
+
+Here tow₀(t) = t and tow_{j+1}(t) = 2^{tow_j(t)}. Only the two AI-era results claim the full exponent 1 + ε effectively. Only the IUT-style bounds are small enough to use. For example, they give Fermat's Last Theorem for prime exponents above 1.615·10¹⁴, and explicit height bounds for xʳ + yˢ = zᵗ.
+
+In the field statement, *uniform* seems to mean that the constant depends only on the degree d and on ε, as in Mochizuki's Corollary 2.3. *Optimal to first order* seems to mean that the radical and discriminant terms both have coefficient 1 + ε. This is inferred from the statements, not stated in them. A further file gives versions uniform over all degrees, at the cost of a larger discriminant coefficient or slope 2 + ε.
+
+### 9.3 An independent development of the same theory
+
+The Lean proofs announced by Alpöge on 7 December, released in obfuscated form on 12 December and given a readable edition at github.com/AndrewVSutherland/alpoge-anon-claude, rest on a framework that closely matches the G and ATG papers. From the edition's directory descriptions:
+- **Tensor valuations** on labelled tensors: monotone under restriction, additive under tensor products, zero when all labels agree.
+- **An induced metric** on labels with CAT(0)-type inequalities. *Flats* are planar label spaces whose two-leg distance is Euclidean.
+- **Lower bounds by convex-hull semiperimeters**, computed by the support-function integral.
+- **ℓ-adically smoothed valuations**, and integral tensors congruent to tensor powers modulo p^{b_p}. This is apparently the analogue of the two-error bound.
+- **Further machinery** with no obvious ATG counterpart: CAT(0) spaces of filtrations, "Gaussian models" with a central limit theorem, ultrafilter limits, Arakelov degree bounds, and a combinatorial lower bound for a four-leg indicator tensor.
+- **The abc proof** is described as a polynomial method with "prime vanishing" and auxiliary forms: Stepanov's lineage again.
+
+Alpöge's November proof of GRH for Dirichlet L-functions is different. As described secondhand, it is a Stepanov-type argument in which a chain of theta lifts of length about √X supplies the multiplicity.
+
+The edition's machine-made identifier names are unreliable, by its own account. The descriptions above come from the editors' written summaries, which carry confidence ratings. The README points to lsernau/abc-lean as a more readable rewrite.
+
+### 9.4 What builds on ATG
+
+The RH paper for symmetric powers of elliptic curves (19 December) develops a *synthetic arithmetic intersection theory*. It intersects analogues of Frobenius graphs on the putative surface Spec ℤ ×_{𝔽₁} Spec ℤ without constructing that surface, working with the data that projection to one factor would give. The four *Synthetic arithmetic cohomology* papers (25 December) build a cohomology theory and a Riemann–Roch formula on it, and prove the full BSD formula. They name ATG as one of their two arithmetic inputs. So the new layer packages ATG's choices in geometric terms, closer to Weil's proof of RH for curves than to Stepanov's, but does not replace it.
+
+*Not checked for §9:* the Lean proofs and builds; the meaning of "uniform, optimal to first order" in Alpöge's own words; the synthetic theory beyond abstracts and introductions.
+
+*Sources:* OpenAI, *Arithmetic tensor geometry*, *Euclidean geometry in the asymptotic spectrum of tensors*, *The extended Riemann hypothesis for Dedekind zeta functions*, and *The matrix multiplication exponent is nine fourths*, *An exponential bound for sunflowers*, *Vojta's conjecture and strong Bombieri–Lang*, *On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ*, *The abc conjecture*, *The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers*, and *Synthetic arithmetic cohomology* I–IV (github.com/openai/math, preprints, November–December 2026); Strassen's work on the asymptotic spectrum and support functionals (1987–1991); Christandl–Vrana–Zuiddam, *Universal points in the asymptotic spectrum of tensors* (arXiv:1709.07851); Sakabe–Doğan–Walter, *Strassen's support functionals coincide with the quantum functionals* (arXiv:2601.21553); Mochizuki–Fesenko–Hoshi–Minamide–Porowski, *Explicit estimates in inter-universal Teichmüller theory* (Kodai Math. J. 45, 2022); Zhou, arXiv:2503.14510; the MathOverflow thread on Alpöge's and Mochizuki's abc bounds (question 518514); the Alpöge–anonymous–Claude Lean edition (github.com/AndrewVSutherland/alpoge-anon-claude).
