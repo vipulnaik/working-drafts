@@ -4,7 +4,7 @@ Human note by Vipul Naik: I discussed OpenAI's arithmetic tensor geometry framew
 
 Document from Claude follows.
 
-*Informal notes from a conversation, December 2026. Not for wide circulation. Based on the introductions of OpenAI's "Arithmetic tensor geometry" (11 Dec 2026), its ERH and matrix-multiplication companions, and the directory descriptions of Alpöge's Lean development. Revised 27 December 2026 by Claude (Opus 5.6) after checking against the introductions and selected statements of "Arithmetic tensor geometry", "Euclidean geometry in the asymptotic spectrum of tensors" and "The matrix multiplication exponent is nine fourths". Revised again the same day to add §8, after reading the introductions and main statements of the 9/4, ERH and sunflower papers, plus targeted passages of the Vojta and BSD papers. Revised a third time the same day to add §9, after reading the abc paper's main theorem, the abstracts of the synthetic arithmetic cohomology papers, and the statements and directory descriptions of the Alpöge–anonymous–Claude Lean edition. The main proofs have not been checked. Statements marked (ours) are our own derivations.*
+*Informal notes from a conversation, December 2026. Not for wide circulation. Based on the introductions of OpenAI's "Arithmetic tensor geometry" (11 Dec 2026), its ERH and matrix-multiplication companions, and the directory descriptions of Alpöge's Lean development. Revised 27 December 2026 by Claude (Opus 5.6) after checking against the introductions and selected statements of "Arithmetic tensor geometry", "Euclidean geometry in the asymptotic spectrum of tensors" and "The matrix multiplication exponent is nine fourths". Revised again the same day to add §8, after reading the introductions and main statements of the 9/4, ERH and sunflower papers, plus targeted passages of the Vojta and BSD papers. Revised a third time the same day to add §9 and to rewrite §8 after reading the relevant definitions in the sunflower, ERH and 9/4 papers, after reading the abc paper's main theorem, the abstracts of the synthetic arithmetic cohomology papers, and the statements and directory descriptions of the Alpöge–anonymous–Claude Lean edition. The main proofs have not been checked. Statements marked (ours) are our own derivations.*
 
 ---
 
@@ -239,7 +239,7 @@ The robust form (Theorem 1.1 of *Arithmetic tensor geometry*) says the bound sur
 
 - **(G1) The spectral space.** All spectral points together make the sites into a metric space of nonpositive curvature (CAT(0)). New sites can be added so that a whole family of tensors meets prescribed price bounds, provided every finite product passes a test. This is the *price extension theorem*. Source: *Euclidean geometry in the asymptotic spectrum of tensors*, the "G paper".
 - **(G2) Euclidean prices.** Geometric Δ ⇒ F, compatibly over all finite point sets (§2). Also the G paper, Theorem 1.1.
-- **(A) The arithmetic comparison.** The two-error bound (§6) and an adelic *tensor product formula* built on it. This gives one geometric functional over a number field, plus matching local functionals at each finite place, satisfying Σ_w n_w(𝔼P_w(T) − H(T)) ≥ 0. It is proved from (G2) by induction on the dimension of a Euclidean flat.
+- **(A) The arithmetic comparison.** The two-error bound (§6) and an adelic *tensor product formula* built on it. This gives one geometric functional over a number field, plus matching local functionals at each finite place, satisfying Σ_w n_w(𝔼P_w(T) − H(T)) ≥ 0. Source: *Adelic comparison for tensors and Hodge filtrations* (11 Dec 2026), Theorem A.1, which we have not read. The ATG paper's own proofs use induction on the dimension of a Euclidean flat, so (A) apparently rests on (G2).
 
 | | input | configuration | what does the work |
 |---|---|---|---|
@@ -249,62 +249,140 @@ The robust form (Theorem 1.1 of *Arithmetic tensor geometry*) says the bound sur
 
 ### 8.1 One functional, one configuration: the sunflower conjecture
 
-*An exponential bound for sunflowers* (24 Nov 2026) proves the fixed-petal Erdős–Rado conjecture. For each r ≥ 3, a family of more than B_r^k sets of size at most k contains r sets with all pairwise intersections equal. This is the closest any of the papers comes to "fix Δ, take F, done". From the introduction:
+*An exponential bound for sunflowers* (24 Nov 2026) proves the fixed-petal Erdős–Rado conjecture. For each r ≥ 3, a family of more than B_r^k sets of size at most k contains r sets whose pairwise intersections are all equal. This is the closest any of the papers comes to "fix Δ, take F, done".
 
-1. **Reduce to words.** A random colouring reduces the problem to families of words of length k. In r words from a sunflower-free family, some column has a *partial repetition*, a symbol repeated but not in all r words, unless the r words are all the same.
-2. **Build the tensor.** Give each of r groups of sites an independent word from the family, of size N. At each column, apply a local operation that kills partial repetitions and keeps constant columns. The survivors form a single N-valued label shared by all r groups.
-3. **Price it.** Take one Euclidean price from (G2). Place the groups so that the union's rate exceeds the sum of the separate rates by some ρ > 0. Monotonicity gives ρ · log N ≤ k · f, where f is the net cost of testing one column.
-4. **The hard part is f.** It must stay bounded however large the alphabet. The placement is explicit: two *anchor* groups, with the other r − 2 groups at points between them. Most of the paper consists of tensor constructions, such as equality tests built by pairing symbols, and corrections by subtraction, whose costs stay finite in that geometry.
+**What is fixed and what varies.** Fixed: r, one Euclidean price from (G2), and a planar placement of r *groups* of sites. Varying: the word length k, the family size N, and the alphabet.
 
-The configuration is fixed and finite for each r. Beyond the functional's values, the paper uses only joint convexity and the bound on copying a label to a new site, to move a common symbol to a site between the anchors. Here the geometry supplies a *superadditivity gap*: one shared label costs more than separate labels, by a margin you control by where you put the groups.
+**Step 1: reduce to words.** A random colouring reduces the problem to families of words of length k, losing a factor of at most k^k/k! ≤ e^k in size. In r words from a sunflower-free family, some column has a *partial repetition*, a symbol repeated but not in all r words, unless the r words are all the same.
+
+**Step 2: the accounting.** Write G_P(N) for an N-valued label shared by the sites of P (the paper's name for D_P(N)). Write w(P) for its normalised rate, Δ(P)/Δ(all sites).
+- *Start:* each group J gets an independent word from the family, so the tensor is ⊗_J G_J(N), costing Σ_J w(J) · log N.
+- *Tests:* in each column, a test checks a rule such as "if groups U and V agree, then W has their common symbol". The groups sit at different sites, so no local map can compare their symbols. A test therefore consumes an auxiliary tensor R and returns a fixed tensor Q when the rule holds, and zero when it is violated. Its *net cost* is price(R) − price(Q).
+- *End:* every r-tuple of words other than a repeated word violates some rule and is killed. What survives is one word shared by all groups: G_S(N) ⊗ Q, costing w(S) · log N.
+
+Monotonicity says the end costs at most the start plus the tests. This gives the paper's comparison proposition:
+
+> ρ · log₂ N ≤ k · Σ_j c_j, where ρ = w(S) − Σ_J w(J),
+
+and c_j is the net cost of the test for rule j.
+
+**Why ρ > 0 is possible.** In the vocabulary of §2, ρ measures the failure of additivity over *disjoint* sets. §2's subadditivity covers only overlapping sets. A single point has Δ = 0, but several separated points span positive width.
+
+**Step 3: the placement.** Call two groups A and B the *anchors*, and the rest Z₁, …, Z_{r−2}. In each column the rules are
+
+> (A, B) → Zᵢ, (A, Zᵢ) → B, (B, Zᵢ) → A, (Zᵢ, Zⱼ) → A,
+
+which force every column to be constant or pairwise distinct. The anchors are vertical unit segments at horizontal positions 0 and 1 + η. Each Zᵢ is a single site at (t, yᵢ), close to anchor A, with t = 1/(2(r − 1)) and η = t²/4. The whole placement has half-perimeter 2 + η. Only the anchors have positive width, so
+
+> ρ = 1 − 2/(2 + η) = η/(2 + η), which is of order r⁻².
+
+**Step 4: the hard part.** Each test needs equality filters, which compare symbols across sites. Naively, comparing two b-bit symbols costs in proportion to b, so the cost would grow with the alphabet. The paper's equality-testing theorem gives filters whose net cost in this planar placement is bounded independently of the alphabet. This takes most of the paper, through equality tests built by pairing symbols and erroneous terms reconstructed and subtracted.
+
+**Conclusion.** N ≤ 2^{k·Σc_j/ρ}. Including the colouring loss, B_r ≤ e · 2^{Σc_j/ρ}. The planar construction gives log B_r = O(r⁵). A second part tests whole columns at once and improves this to a polynomial in log r.
+
+*Read:* the introduction, the comparison proposition, and the placement section. Not read: the proof of the equality-testing theorem.
 
 ### 8.2 One planar system and a product formula: the number theory papers
 
 ERH, abc/Vojta and BSD (rank) all go through (A). The ERH paper is the one checked in most detail here.
 
-**Shape of the proof.** The model is Stepanov's method in Bombieri's version (§6):
-- Choose the functional once: one geometric functional H over ℚ̄ and local functionals at the finite places, from (A).
-- Build a large auxiliary tensor T: a tensor version of the Vandermonde, with A extra digits at a fixed prime q.
-- Two bounds on the same quantity e(T):
-  - Theorem "Geometric construction": *some* admissible family has e(T) ≥ (Δ log q / 100) · A − o(A), with A = ⌊√(log m)⌋. This uses only geometry, not primes.
-  - Theorem "Bound": if RH fails, the excess of primes gives e(T) ≤ o(1) for *every* admissible family.
-- As A → ∞ these contradict each other.
+**The integer version, and why it fails.** Take distinct integers y₀, …, y_M in [0, H), and the Vandermonde integer n = ∏_{i<j}(y_j − y_i). Counting residues modulo each prime p shows that n is highly divisible by p, and the product formula then gives
 
-So the functional is fixed at the start, the work goes into building T, and the product formula is used at the end.
+> Σ_{p≤M} Σ_j ⌊j/p⌋ · log p ≤ log |n| ≤ C(M+1, 2) · log H.
+
+Divide by the degree C(M+1, 2). Each prime then contributes about (log p)/p, so a prime sum appears as a lower bound for log H. For a fixed prime q, keep only the primes in (x, qx]. Their contribution is at most log q + o(1), while log H grows with x. To make the comparison bite, one needs the prime sum *multiplied by m*: multiplicity.
+
+Over finite fields, Stepanov and Bombieri get multiplicity from Frobenius, by making every auxiliary function an r-th power. Over ℤ there is no Frobenius. That is the obstacle.
+
+**What RH contributes.** If a zero lies off the critical line, then on some union of intervals of logarithmic length at most log q, Σ (log p)/p exceeds log q. This is the excess. Multiplied by m, it would break a bound of the shape above.
+
+**The tensor version.** Replace the integer n by a tensor T, log |n| by a geometric functional H(T) (the "size at infinity"), and divisibility at p by local functionals at p. Then (A) is the tensor analogue of Σ_v log |n|_v = 0, in inequality form: the savings at the primes cannot exceed the global size.
+
+**Why placements matter.** This is the ERH paper's own example. Suppose y = w + z. If w and z share one leg, adding y can't raise the rank, because the pair already determines y. Put w and z at separate points, and the functional can tell having the summands together from having them separately. Placements let the tensor carry extra digits that count.
+
+**The quantity being bounded.** Enlarge T to T⁺ by appending two kinds of index:
+- n *outputs* recorded exactly at a fixed point;
+- auxiliary functions recorded only modulo q.
+
+A functional J over 𝔽_q satisfies J(T̄) ≤ H(T), where T̄ is T reduced mod q. Each auxiliary residue gets an allowance for copying its label, and B_low is the sum of these allowances. The *excess per output* is
+
+> e(T) = (J(T⁺) − H(T) − B_low)/n,
+
+that is, what the extra digits gain beyond what they were allowed. A family is *admissible* if it meets size and placement requirements and passes a "tag test". The tag test certifies that multiplicity m is supplied in every relevant direction, and it can be checked without evaluating any functional.
+
+**Two bounds on the same quantity.**
+- *Construction* (geometry only, no primes): some admissible family has e(T) ≥ (c₀ · log q / 100) · A − o(A), with A = ⌊√(log m)⌋ and c₀ = ½∫₂³ dt/(1 + t²)^{3/2} > 0. The constant c₀ is an average over directions. The paper calls it Δ, but it has nothing to do with the set function Δ.
+- *Bound* (arithmetic): if RH fails, the excess of primes gives lim sup e(T) ≤ 0 for *every* admissible family.
+
+As A → ∞ these contradict each other. So the functional is fixed at the start, the work goes into building T, and the product formula is used at the end. §9.1 describes how m, A, X and q are made to move together.
 
 **Which configurations?** It is always the Euclidean plane, but not one small configuration:
-- **Legs at many points.** The construction puts legs at the origin O, at D = (1, 0), and at copies such as vD, as well as at all the vertices of "holding polytopes" and at Minkowski sums of polytopes. The number of points grows with the digits and the auxiliary residues. So the sets on which Δ is evaluated grow as the construction does.
-- **Bookkeeping by directions.** Analysis is done with support functions. A value held on a polytope U passes a "tag test" in each direction P where the support function h_U(P) exceeds 3/4. Mean widths W(U) are averages of these, by the Crofton picture of §7.
-- **The constant is an average over directions.** The constant above, Δ = ½∫₂³ dt/(1 + t²)^{3/2}, is a direction integral of this kind. It has nothing to do with the set function Δ.
-- **No special shape.** The equilateral triangle appears only in a motivating example in the introduction. With inputs and output at its vertices, the functional gives the trivial bound ω ≥ 2.
+- **Legs at many points.** The construction puts legs at the origin O, at D = (1, 0), at copies such as D/100, at all the vertices of "holding polytopes", and at Minkowski sums of polytopes. The number of points grows with the digits and the auxiliary residues.
+- **Bookkeeping by directions.** A value held on a polytope U passes the tag test in each direction P where the support function h_U(P) exceeds 3/4. Mean widths are averages of support functions, by the Crofton picture of §7.
+- **No special shape.** The equilateral triangle appears only in a motivating example in the introduction, where it gives ω ≥ 2.
 
-**Compatibility.** The proof needs the functional as a function of leg positions. It uses a movement bound |p(T; x) − p(T; y)| ≤ Σ |xᵢ − yᵢ| log rᵢ, joint convexity in all leg positions, and homogeneity under dilation. So it uses compatibility across point sets throughout. The main ingredient, though, is compatibility across *places*: the same H, and the same local partners, for every tensor and every prime.
+**Compatibility.** The proof needs the functional as a function of leg positions. It uses a movement bound |p(T; x) − p(T; y)| ≤ Σ |xᵢ − yᵢ| log rᵢ, joint convexity in all leg positions, and homogeneity under dilation. The main ingredient, though, is compatibility across *places*: the same H, and the same local partners, for every tensor and every prime.
 
-**abc/Vojta and BSD.** These use the same interface. The Vojta paper puts an auxiliary block index at one point, so that at each prime one can sum the blocks assigned to that prime. The comparison drives an obstruction lemma. Effectivity comes from a separate logical layer: proof search plus compactness, which produces a nonstandard point of infinite height that the tensor argument then rules out. The BSD rank paper takes "one geometric tensor functional and fixed local averages" from a companion paper's product formula, and uses those choices for every tensor in the comparison. For these two, only the passages where (A) enters were read.
+**Side note: abc/Vojta and BSD.** Only the passages where (A) enters were read. The Vojta paper puts an auxiliary block index at one point, so that at each prime one can sum the blocks assigned to that prime. The comparison drives an obstruction lemma. Effectivity comes from a separate logical layer: proof search plus compactness, which produces a nonstandard point of infinite height that the tensor argument then rules out. The BSD rank paper takes "one geometric tensor functional and fixed local averages" from a companion paper's product formula, and uses those choices for every tensor in the comparison.
+
+*Read:* the introduction and outline of the ERH paper, the definition of e(T), and the statements of the two bounds. Not read: the proofs of either bound.
 
 ### 8.3 Every spectral point at once: ω = 9/4
 
-The lower bound ω ≥ 9/4 uses (G1). It never cites the Euclidean existence theorem (G2), and couldn't use it: Euclidean placements have a + b + c = 2t, so they give only ω ≥ 2. The proof is one contradiction from start to finish.
+The lower bound ω ≥ 9/4 uses (G1). It never cites the Euclidean existence theorem (G2), and couldn't use it: Euclidean placements have a + b + c = 2t, so they give only ω ≥ 2.
 
-1. **Hypothesis.** ω < 9/4. By Strassen duality, no spectral point gives matrix multiplication value n^{9/4} or more. Equivalently, **no spectral space contains a tripod with unit arms and shared-label rate 8/3** (§4).
-2. **Parameter families can't move.** A tensor depending on a parameter s has, for each s, a cheapest placement. Over a field with a valuation, zoom in where two parameter values collide. A moving placement would produce a tree with four equal branches. A label shared by its four tips costs at most 3/2 times a wire across the diameter. Letting two tips collide gives the forbidden tripod. So placements can't move. This is the *synchronization theorem*: products of family members with independent parameters are no more expensive than with one shared parameter.
-3. **Sphere tensors are as expensive as allowed.** Synchronization, together with the price extension theorem, lets one extension price a whole family of k-legged "sphere tensors". Under the hypothesis they attain the transport bound: prepare at one centre and send each leg out along a wire.
-4. **Cheap sorting and concentration.** Sphere prices plus an incidence inequality give stable sorting of 2^u records at cost u^p per record, for some p < 2. They also give a way to gather a network's large tables at a few stations while controlling the sum of squared arities.
-5. **Compression.** Any trivalent network of size m with e exterior bits has a tensor power costing about m · h^{−γ} + e · h^η per copy.
-6. **The impossible object.** Start from Batcher's sorting network for list distinctness, at O(w²) per input bit. Compress a fixed number of times, to O(w^η) per bit.
-7. **The contradiction.** Testing t independent lists needs volume above t · n_w · w^σ, with η < σ. The proof splits on whether the field's spectral spaces have *ports*: bounded-degree graphs that can't be placed without long edges. Without ports, routing a random permutation forces about √h of wire length per bit. With ports, cheap distinctness tests would compress a universal counting tensor below a known circuit lower bound. A final step passes from finite fields to all fields.
+**The change of viewpoint.** In §2, Δ is fixed and F is the unknown. Here nothing is fixed. Start from an *arbitrary* spectral point on tensors whose legs sit at a finite set of *sites*. Its values on test tensors give a geometry on the sites:
 
-**What sizes of sets?** The final comparison is about three sites, but the proof also uses four-site labels (step 2), k-legged tensors that are not labels at all (step 3), and placements of every vertex of a network or graph (step 7). In the explainer's language, it uses F far beyond the diagonal family. It also never fixes a Δ. It reads off distances from an arbitrary spectral point, and argues about all of them at once.
+| term | meaning |
+|---|---|
+| price H(T) | D · log φ(T), for a spectral point φ at scale D |
+| common-label rate δ(A) | H(D_A(q)) = δ(A) · log q; this is the Δ of §2, read off rather than chosen |
+| wire distance d(a, b) | δ({a, b}); a metric on the sites, which can be completed to a CAT(0) *spectral space* |
+| placement | an assignment of a tensor's legs to sites; moving legs costs at most Σ d(xᵢ, yᵢ) log qᵢ (the *transport bound*) |
+| tensor network | vertices carrying tables {0,1}^u → k, wires pairing argument positions, unpaired positions as exterior bits; trivalent if every arity is at most 3 |
+| volume | number of vertices plus number of wires |
+| D_w | the distinctness tensor: 2^w words of 2w bits, value 1 exactly when the words are pairwise distinct; n_w = 2w · 2^w exterior bits |
+| sphere tensor | a tensor built from marked points z₁, …, z_k on the projective line, with leg dimensions set by "energies"; its legs can be merged when marked points collide |
+
+**Unconditional results** (true whatever ω is):
+- **(U1) Rigidity of motion.** Suppose a tensor family depending on a parameter has a cheapest placement that moves as the parameter varies. Then n × n matrix multiplication has exact rank at least n^{9/4}. The argument works over a field with a valuation, zooms in where two parameter values collide, finds a tree there, and then a tripod. The *tripod principle* compares the price D of a common label at three tips with the lower bound D_*(a) = Σaᵢ − (Σ 1/aᵢ)⁻¹ for arm lengths aᵢ. At unit arms this gives rate 8/3, and three wires of total length 6 give the exponent 6 ÷ (8/3) = 9/4.
+- **(U2) Distinctness is expensive.** There is σ > 0, depending only on the finite field k, such that for large w and every 1 ≤ t ≤ 2^w, any trivalent network for t independent distinctness tests has volume above t · n_w · w^σ. The proof splits into two cases:
+  - *A field has* ports *if its spectral spaces admit bounded-degree regular graphs of unbounded size that can't be spread out: in every placement, two random vertices are on average at most a constant times the average edge length apart (in mean squares).*
+  - *Without ports*, routing a random permutation through a network forces long total wire length.
+  - *With ports*, cheap distinctness tests would compress a universal counting tensor below a known lower bound.
+- **Finite specialization.** If ω < 9/4 over some field, then also over some finite field. Turn a fast circuit into one bilinear identity, then reduce its coefficients modulo a maximal ideal. This is why the rest of the proof can work over finite fields, which the counting and table constructions need.
+- **Supporting constructions:** sphere tensors, the price extension theorem, and the tagged-permutation tensor.
+
+**The conditional chain.** Everything below assumes ω < 9/4. Each part of the paper opens with that hypothesis. Each step buys something for the next:
+
+1. **Synchronization**, the contrapositive of (U1): placements can't move. So one price extension handles a whole parameterised family of tensors as if the parameter were fixed.
+2. **Sphere prices:** sphere tensors attain the transport bound, "prepare at one centre, send each leg along a wire", to leading order. The optimal leg widths are the distances from a weighted barycenter. This gives exact control over the prices of the gadgets used next.
+3. **Incidence inequalities:** placements of point–line incidence graphs of finite projective planes and spaces cannot shrink. The average edge is nearly as long as the spread of the vertices.
+4. **Cheap sorting:** the tagged-permutation tensor on n = 2^h records has a network of size O(n · h^p) for some p < 2. Batcher's network gives h². The proof compares the price of a target permutation with the prices of hops on shorter addresses. Where the local price data fail a consistency test, a spectral comparison lemma supplies a tensor identity that lowers the cost. As far as we can tell, this is where facts about prices become actual networks.
+5. **Concentrating arity:** a network's large tables are moved to a few stations, and many lookups into one table are evaluated together by sorting the queries.
+6. **Compression:** for every η > 0 there is γ > 0 such that a trivalent network of size m with e exterior bits has a tensor power whose network costs, per copy, at most about m · h^{−γ} + e · h^η, where h is about the logarithm of the number of exterior bits.
+
+**The contradiction.** Batcher's sorting network gives a distinctness test of size O(n_w · w²). Fix η < σ and apply compression J > 2/γ times. The size per exterior bit, x_j, satisfies x_{j+1} ≤ h^{−γ} x_j + h^η, which ends at O(w^η). That contradicts (U2), since η < σ. Finite specialization extends the result from finite fields to all fields.
+
+**Why exactly 9/4.** The same configuration is extremal on both sides. The tripod gives the lower bound through (U1). The bound t ≥ D_*(a) gives the upper bound, ω ≤ 9/4, as in §4.
+
+**What is conditional, and what survives.** By line count, roughly 60% of the paper lives under the hypothesis ω < 9/4. This is the odd-order pattern: build a detailed theory of a world that turns out not to exist. It differs in two ways. The hypothetical is a property of the whole spectrum, not a single minimal counterexample. And the middle reads as a chain of reductions, "fast multiplication ⇒ cheap gadgets ⇒ cheap sorting ⇒ compression", each of which constructs something concrete. Once ω = 9/4 is proved, the conditional theorems become vacuous. What survives is the unconditional half above, and possibly the techniques of the middle, if they can be restated assuming cheap sphere tensors directly or quantitatively in 9/4 − ω. As with Feit–Thompson, the methods may outlast the theorem they served.
+
+**What sizes of sets?** The final comparison is about three sites. But the proof also uses four-site labels (in (U1)), k-legged tensors that are not labels at all (sphere tensors), and placements of every vertex of a network or graph (incidence, routing, ports). In the explainer's language, it uses F far beyond the diagonal family, and it never fixes a Δ.
 
 **Relation to the G paper.** The 9/4 proof copies the *strategy* of the G paper's existence proof, not its result. That proof assumes a largest Euclidean flat dimension k, excludes the corners of a (k + 1)-cube, splits on ports, and compresses networks to a contradiction. The 9/4 proof assumes ω < 9/4, excludes the tripod, and does the same.
 
+*Read:* the introduction, the obstruction section in full, the statements and openings of the price, sync, sphere, sorting and list sections, and the part structure. Not read: the proofs of (U1), (U2), synchronization, sphere prices, sorting and compression. "As far as we can tell" in step 4, and the reductions reading of the middle, are ours.
+
 ### 8.4 Where the power comes from
 
-- **A single configuration can be enough** for a famous conjecture, as sunflowers show. The geometry gives a cost gap for sharing, and the work lies in making the tensor cheap.
+- **A single configuration can be enough** for a famous conjecture, as sunflowers show. The geometry gives a cost gap for sharing, and the work lies in making the tests cheap.
 - **Compatibility across places** turns the functional into a height with a product formula. This drives the arithmetic results.
 - **Compatibility across all spectral points**, meaning the geometry of the whole spectrum, drives the 9/4 result. There the Euclidean theorem is a sibling result, not an input.
+- **Conditional versus unconditional.** The sunflower and arithmetic proofs use only unconditional statements about real objects, and the contradiction comes from comparing two bounds. The 9/4 proof develops a large conditional theory of a world where ω < 9/4. That theory becomes vacuous once the theorem is proved.
 
-*Not checked for §8:* the proofs of the synchronization, sphere-price, sorting and compression results; the source of the ports dichotomy; the proof of (A); how far abc/Vojta and BSD use the movement and convexity bounds; and the circuit lower-bound papers (Hamiltonian cycle, permanent), which may use larger configurations.
+*Not checked for §8:* the source of the ports dichotomy; the proof of (A); how far abc/Vojta and BSD use the movement and convexity bounds; and the circuit lower-bound papers (Hamiltonian cycle, permanent), which may use larger configurations.
+
 
 ---
 
