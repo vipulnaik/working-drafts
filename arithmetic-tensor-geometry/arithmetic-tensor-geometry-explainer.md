@@ -1,10 +1,10 @@
 # Geometric tensor functionals: a plain-language explainer
 
-Human note by Vipul Naik: I discussed OpenAI's arithmetic tensor geometry framework with Claude (Opus 5.5) in a chat about another topic. We took a bit of a detour to cover this in more detail. At the end, I asked Claude to output an explainer covering the ideas in our conversation. Treat this as minutes from a chalkboard exploration. It does not meet the standards of exposition I would normally publish under my own name, but it passes the basic test of delivering more value than it costs to read, so I'm making it available.
+Human note by Vipul Naik: I discussed OpenAI's arithmetic tensor geometry framework with Claude (Opus 5.5) in a chat about another topic. We took a bit of a detour to cover this in more detail. At the end, I asked Claude to output an explainer covering the ideas in our conversation. Subsequent conversations with Claude (Opus 5.6 and Opus 5.5 after a forced downgrade) led to corrections and expansion. Treat this as minutes from a chalkboard exploration. The document does not meet the standards of exposition I would normally publish under my own name, but it passes the basic test of delivering more value than it costs to read, so I'm making it available.
 
 Document from Claude follows.
 
-*Informal notes from a conversation, December 2026. Not for wide circulation. Based on the introductions of OpenAI's "Arithmetic tensor geometry" (11 Dec 2026), its ERH and matrix-multiplication companions, and the directory descriptions of Alpöge's Lean development. Revised 27 December 2026 by Claude (Opus 5.6) after checking against the introductions and selected statements of "Arithmetic tensor geometry", "Euclidean geometry in the asymptotic spectrum of tensors" and "The matrix multiplication exponent is nine fourths". The main proofs have not been checked, and the ERH paper was not consulted for the revision. Statements marked (ours) are our own derivations.*
+*Informal notes from a conversation, December 2026. Not for wide circulation. Based on the introductions of OpenAI's "Arithmetic tensor geometry" (11 Dec 2026), its ERH and matrix-multiplication companions, and the directory descriptions of Alpöge's Lean development. Revised 27 December 2026 by Claude (Opus 5.6) after checking against the introductions and selected statements of "Arithmetic tensor geometry", "Euclidean geometry in the asymptotic spectrum of tensors" and "The matrix multiplication exponent is nine fourths". Revised again the same day to add §8, after reading the introductions and main statements of the 9/4, ERH and sunflower papers, plus targeted passages of the Vojta and BSD papers. The main proofs have not been checked. Statements marked (ours) are our own derivations.*
 
 ---
 
@@ -93,6 +93,8 @@ Choose points x₁, …, x_k in the plane and set
 
 A segment's half-perimeter is its length, and a point's is 0. In a Euclidean space of any dimension, replace half-perimeter by the **mean width** of the convex hull, normalised so that a segment gets its length; in the plane the two agree.
 
+(As §8 explains, this framing fits the arithmetic and sunflower papers well, but not the 9/4 proof.)
+
 This is one uniform recipe for every finite point set. **The papers' theorem: every geometric Δ has a valid F.** (It is Theorem 1.1 of *Euclidean geometry in the asymptotic spectrum of tensors*, and holds over every field and in every dimension.) It is proved as a compatible family across all finite point sets at once; adding or deleting a trivial leg doesn't change values. Moreover, a compatible family on a whole Euclidean space that gives each two-point set its length is forced to give the mean width on larger sets. The plane is only a convenient way to produce good set functions Δ. The real question is which Δ admit an F.
 
 ---
@@ -179,7 +181,7 @@ So, by multiplicativity,
 
 OpenAI's theorem is ω = 9/4 over every field, so there are spectral points strictly below the geometric slice, with a + b + c up to (9/4) · t. The exponent of matrix multiplication measures exactly how far realisable Δs fall below the half-perimeter. In particular, quantum functionals, which all have a + b + c = 2t, are not all the spectral points at k = 3.
 
-**Where 9/4 comes from: the tripod** (OpenAI, 24 Nov 2026). The extremal Δ is explicit. Put the three matrix slots at the tips of a tripod, three unit arms meeting at a centre, with distance measured along the arms:
+**Where 9/4 comes from: the tripod** (OpenAI, 24 Nov 2026; the full proof structure is in §8.3). The extremal Δ is explicit. Put the three matrix slots at the tips of a tripod, three unit arms meeting at a centre, with distance measured along the arms:
 
 | | pair distances | t | (a + b + c)/t |
 |---|---|---|---|
@@ -229,4 +231,79 @@ The robust form (Theorem 1.1 of *Arithmetic tensor geometry*) says the bound sur
 - **The existence proof is indirect.** It does not write F down. It assumes that Euclidean spaces are realisable only up to some largest dimension, uses the resulting obstruction to compress networks, and reaches a contradiction.
 - **The likely open question underneath:** which set functions Δ admit an F, per configuration or as compatible families? Geometric ones and single cuts do, the tripod does too, and the curvature inequality in §2 rules out many others. At k = 3 the answer below the geometric slice is tied to ω, as in §4.
 
-*Sources:* OpenAI, *Arithmetic tensor geometry*, *Euclidean geometry in the asymptotic spectrum of tensors*, *The extended Riemann hypothesis for Dedekind zeta functions*, and *The matrix multiplication exponent is nine fourths* (github.com/openai/math, preprints, November–December 2026); Strassen's work on the asymptotic spectrum and support functionals (1987–1991); Christandl–Vrana–Zuiddam, *Universal points in the asymptotic spectrum of tensors* (arXiv:1709.07851); Sakabe–Doğan–Walter, *Strassen's support functionals coincide with the quantum functionals* (arXiv:2601.21553).
+---
+
+## 8. Three ways the papers use the machinery
+
+"Given Δ, find F" suggests one way of using the theory: fix a configuration, take the functional, apply monotonicity. The papers actually use it in three quite different ways. They also draw on different existence statements:
+
+- **(G1) The spectral space.** All spectral points together make the sites into a metric space of nonpositive curvature (CAT(0)). New sites can be added so that a whole family of tensors meets prescribed price bounds, provided every finite product passes a test. This is the *price extension theorem*. Source: *Euclidean geometry in the asymptotic spectrum of tensors*, the "G paper".
+- **(G2) Euclidean prices.** Geometric Δ ⇒ F, compatibly over all finite point sets (§2). Also the G paper, Theorem 1.1.
+- **(A) The arithmetic comparison.** The two-error bound (§6) and an adelic *tensor product formula* built on it. This gives one geometric functional over a number field, plus matching local functionals at each finite place, satisfying Σ_w n_w(𝔼P_w(T) − H(T)) ≥ 0. It is proved from (G2) by induction on the dimension of a Euclidean flat.
+
+| | input | configuration | what does the work |
+|---|---|---|---|
+| sunflowers | (G2) | one fixed planar placement for each r | tensor constructions bounding the cost of a column test |
+| ERH, abc/Vojta, BSD | (A) | the plane, with legs at many points that change as the construction grows | the product formula across places |
+| ω = 9/4 | (G1) | none chosen; every spectral space at once | excluding one configuration (the tripod), then compressing networks |
+
+### 8.1 One functional, one configuration: the sunflower conjecture
+
+*An exponential bound for sunflowers* (24 Nov 2026) proves the fixed-petal Erdős–Rado conjecture. For each r ≥ 3, a family of more than B_r^k sets of size at most k contains r sets with all pairwise intersections equal. This is the closest any of the papers comes to "fix Δ, take F, done". From the introduction:
+
+1. **Reduce to words.** A random colouring reduces the problem to families of words of length k. In r words from a sunflower-free family, some column has a *partial repetition*, a symbol repeated but not in all r words, unless the r words are all the same.
+2. **Build the tensor.** Give each of r groups of sites an independent word from the family, of size N. At each column, apply a local operation that kills partial repetitions and keeps constant columns. The survivors form a single N-valued label shared by all r groups.
+3. **Price it.** Take one Euclidean price from (G2). Place the groups so that the union's rate exceeds the sum of the separate rates by some ρ > 0. Monotonicity gives ρ · log N ≤ k · f, where f is the net cost of testing one column.
+4. **The hard part is f.** It must stay bounded however large the alphabet. The placement is explicit: two *anchor* groups, with the other r − 2 groups at points between them. Most of the paper consists of tensor constructions, such as equality tests built by pairing symbols, and corrections by subtraction, whose costs stay finite in that geometry.
+
+The configuration is fixed and finite for each r. Beyond the functional's values, the paper uses only joint convexity and the bound on copying a label to a new site, to move a common symbol to a site between the anchors. Here the geometry supplies a *superadditivity gap*: one shared label costs more than separate labels, by a margin you control by where you put the groups.
+
+### 8.2 One planar system and a product formula: the number theory papers
+
+ERH, abc/Vojta and BSD (rank) all go through (A). The ERH paper is the one checked in most detail here.
+
+**Shape of the proof.** The model is Stepanov's method in Bombieri's version (§6):
+- Choose the functional once: one geometric functional H over ℚ̄ and local functionals at the finite places, from (A).
+- Build a large auxiliary tensor T: a tensor version of the Vandermonde, with A extra digits at a fixed prime q.
+- Two bounds on the same quantity e(T):
+  - Theorem "Geometric construction": *some* admissible family has e(T) ≥ (Δ log q / 100) · A − o(A), with A = ⌊√(log m)⌋. This uses only geometry, not primes.
+  - Theorem "Bound": if RH fails, the excess of primes gives e(T) ≤ o(1) for *every* admissible family.
+- As A → ∞ these contradict each other.
+
+So the functional is fixed at the start, the work goes into building T, and the product formula is used at the end.
+
+**Which configurations?** It is always the Euclidean plane, but not one small configuration:
+- **Legs at many points.** The construction puts legs at the origin O, at D = (1, 0), and at copies such as vD, as well as at all the vertices of "holding polytopes" and at Minkowski sums of polytopes. The number of points grows with the digits and the auxiliary residues. So the sets on which Δ is evaluated grow as the construction does.
+- **Bookkeeping by directions.** Analysis is done with support functions. A value held on a polytope U passes a "tag test" in each direction P where the support function h_U(P) exceeds 3/4. Mean widths W(U) are averages of these, by the Crofton picture of §7.
+- **The constant is an average over directions.** The constant above, Δ = ½∫₂³ dt/(1 + t²)^{3/2}, is a direction integral of this kind. It has nothing to do with the set function Δ.
+- **No special shape.** The equilateral triangle appears only in a motivating example in the introduction. With inputs and output at its vertices, the functional gives the trivial bound ω ≥ 2.
+
+**Compatibility.** The proof needs the functional as a function of leg positions. It uses a movement bound |p(T; x) − p(T; y)| ≤ Σ |xᵢ − yᵢ| log rᵢ, joint convexity in all leg positions, and homogeneity under dilation. So it uses compatibility across point sets throughout. The main ingredient, though, is compatibility across *places*: the same H, and the same local partners, for every tensor and every prime.
+
+**abc/Vojta and BSD.** These use the same interface. The Vojta paper puts an auxiliary block index at one point, so that at each prime one can sum the blocks assigned to that prime. The comparison drives an obstruction lemma. Effectivity comes from a separate logical layer: proof search plus compactness, which produces a nonstandard point of infinite height that the tensor argument then rules out. The BSD rank paper takes "one geometric tensor functional and fixed local averages" from a companion paper's product formula, and uses those choices for every tensor in the comparison. For these two, only the passages where (A) enters were read.
+
+### 8.3 Every spectral point at once: ω = 9/4
+
+The lower bound ω ≥ 9/4 uses (G1). It never cites the Euclidean existence theorem (G2), and couldn't use it: Euclidean placements have a + b + c = 2t, so they give only ω ≥ 2. The proof is one contradiction from start to finish.
+
+1. **Hypothesis.** ω < 9/4. By Strassen duality, no spectral point gives matrix multiplication value n^{9/4} or more. Equivalently, **no spectral space contains a tripod with unit arms and shared-label rate 8/3** (§4).
+2. **Parameter families can't move.** A tensor depending on a parameter s has, for each s, a cheapest placement. Over a field with a valuation, zoom in where two parameter values collide. A moving placement would produce a tree with four equal branches. A label shared by its four tips costs at most 3/2 times a wire across the diameter. Letting two tips collide gives the forbidden tripod. So placements can't move. This is the *synchronization theorem*: products of family members with independent parameters are no more expensive than with one shared parameter.
+3. **Sphere tensors are as expensive as allowed.** Synchronization, together with the price extension theorem, lets one extension price a whole family of k-legged "sphere tensors". Under the hypothesis they attain the transport bound: prepare at one centre and send each leg out along a wire.
+4. **Cheap sorting and concentration.** Sphere prices plus an incidence inequality give stable sorting of 2^u records at cost u^p per record, for some p < 2. They also give a way to gather a network's large tables at a few stations while controlling the sum of squared arities.
+5. **Compression.** Any trivalent network of size m with e exterior bits has a tensor power costing about m · h^{−γ} + e · h^η per copy.
+6. **The impossible object.** Start from Batcher's sorting network for list distinctness, at O(w²) per input bit. Compress a fixed number of times, to O(w^η) per bit.
+7. **The contradiction.** Testing t independent lists needs volume above t · n_w · w^σ, with η < σ. The proof splits on whether the field's spectral spaces have *ports*: bounded-degree graphs that can't be placed without long edges. Without ports, routing a random permutation forces about √h of wire length per bit. With ports, cheap distinctness tests would compress a universal counting tensor below a known circuit lower bound. A final step passes from finite fields to all fields.
+
+**What sizes of sets?** The final comparison is about three sites, but the proof also uses four-site labels (step 2), k-legged tensors that are not labels at all (step 3), and placements of every vertex of a network or graph (step 7). In the explainer's language, it uses F far beyond the diagonal family. It also never fixes a Δ. It reads off distances from an arbitrary spectral point, and argues about all of them at once.
+
+**Relation to the G paper.** The 9/4 proof copies the *strategy* of the G paper's existence proof, not its result. That proof assumes a largest Euclidean flat dimension k, excludes the corners of a (k + 1)-cube, splits on ports, and compresses networks to a contradiction. The 9/4 proof assumes ω < 9/4, excludes the tripod, and does the same.
+
+### 8.4 Where the power comes from
+
+- **A single configuration can be enough** for a famous conjecture, as sunflowers show. The geometry gives a cost gap for sharing, and the work lies in making the tensor cheap.
+- **Compatibility across places** turns the functional into a height with a product formula. This drives the arithmetic results.
+- **Compatibility across all spectral points**, meaning the geometry of the whole spectrum, drives the 9/4 result. There the Euclidean theorem is a sibling result, not an input.
+
+*Not checked for §8:* the proofs of the synchronization, sphere-price, sorting and compression results; the source of the ports dichotomy; the proof of (A); how far abc/Vojta and BSD use the movement and convexity bounds; and the circuit lower-bound papers (Hamiltonian cycle, permanent), which may use larger configurations.
+
+*Sources:* OpenAI, *Arithmetic tensor geometry*, *Euclidean geometry in the asymptotic spectrum of tensors*, *The extended Riemann hypothesis for Dedekind zeta functions*, and *The matrix multiplication exponent is nine fourths*, *An exponential bound for sunflowers*, *Vojta's conjecture and strong Bombieri–Lang*, *On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ* (github.com/openai/math, preprints, November–December 2026); Strassen's work on the asymptotic spectrum and support functionals (1987–1991); Christandl–Vrana–Zuiddam, *Universal points in the asymptotic spectrum of tensors* (arXiv:1709.07851); Sakabe–Doğan–Walter, *Strassen's support functionals coincide with the quantum functionals* (arXiv:2601.21553).
