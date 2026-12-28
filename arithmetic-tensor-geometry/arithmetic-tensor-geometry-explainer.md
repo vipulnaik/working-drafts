@@ -413,16 +413,75 @@ that is, what the extra digits gain beyond what they were allowed. A family is *
 
 As A → ∞ these contradict each other. So the functional is fixed at the start, the work goes into building T, and the product formula is used at the end. §9.1 describes how m, A, X and q are made to move together.
 
-**Which configurations?** It is always the Euclidean plane, but not one small configuration:
-- **Legs at many points.** The construction puts legs at the origin O, at D = (1, 0), at copies such as D/100, at all the vertices of "holding polytopes", and at Minkowski sums of polytopes. The number of points grows with the digits and the auxiliary residues.
-- **Bookkeeping by directions.** A value held on a polytope U passes the tag test in each direction P where the support function h_U(P) exceeds 3/4. Mean widths are averages of support functions, by the Crofton picture of §7.
-- **No special shape.** The equilateral triangle appears only in a motivating example in the introduction, where it gives ω ≥ 2.
+**Which configurations?** It is always the Euclidean plane, but not one small configuration. The geometry is best seen through *directions*, and it can be made fully explicit at the top level of the construction.
+
+#### The geometry, explicitly
+
+**Directions instead of points.** A direction, which the paper calls a *momentum*, is a vector P = (s, r) in a dual "momentum plane". A convex polytope K containing the origin O has *support function* h_K(P) = max_{x∈K} x · P. Two facts make directions the natural language:
+- **Width is an average of support functions.** W(K) = ∫ h_K dμ, with μ = dθ/2 on the circle of directions. This gives a segment its length and a polygon its half-perimeter (the Crofton picture of §7). For the unit segment [O, D], with D = (1, 0), the support function is s₊ = max(s, 0), and W = 1.
+- **The tag test is a test in each direction.** Take the directions with horizontal coordinate s = 1, a vertical line in the momentum plane. A value held on a polytope U supplies all m tags (multiplicity m) at P when h_U(P) > 3/4.
+
+**A toy example.** Hold one output at O and at D, and record it exactly at D/100. At every direction with s = 1, D · P = 1 > 3/4, so the copy at D supplies all the tags. But D/100 lies on the segment [O, D], so the exact copy adds no width, and e(T) = 0. Tags alone gain nothing. The gain has to come from somewhere else.
+
+**The top-level configuration.** This is from the paper's section "Sharing the difference". Set L₀ = m¹⁰, and
+
+> a = L₀ · (2, −1), b = L₀ · (−3, 1).
+
+- **The output y is held on the triangle K_y = conv{O, a, b}.** The triangle is huge and nearly flat: its angle at O is about 171.9°. It hangs just below a line through O, between the directions −26.6° (towards a) and 161.6° (towards b). Its support function is
+  > h_{K_y}(P) = L₀ · s · max{0, 2 − t, t − 3}, where t = r/s.
+  
+  This is **zero exactly on the aperture Ω**, the sector of directions with slope 2 ≤ t ≤ 3, from about 63.4° to 71.6°. Everywhere else it is enormous. So the output's own copies supply tags in *every direction except the aperture*. K_y works like a set of blinders with one narrow slit.
+- **The shares of w = y − Σ z_j are held on three segments**, from O to D, to 2D − a = (2 − 2L₀, L₀), and to 2D − b = (2 + 3L₀, −L₀). These are a and b reflected through D. The read profile is the smallest of the three segments' support functions:
+  > F(P) = min{s₊, (2s − a·P)₊, (2s − b·P)₊}.
+  
+  So F = s on Ω, F = 0 outside Ω except on two slivers of slope-width 2/L₀ next to it, and 0 ≤ F ≤ s₊ everywhere.
+- **A carry is copied at D.**
+
+```
+ directions (momentum plane)          positions (scaled by 1/L₀)
+
+        aperture Ω: slopes 2..3          (−2,1) share       ↗ the unit segment [O,D]
+          (63.4°–71.6°)                       ●               shrinks to the point O
+              \  |                              \   
+               \ |                    (−3,1) b ●  \   
+                \|                           ‾‾‾‾‾‾●O‾‾‾‾‾‾‾‾‾‾‾● a (2,−1)
+        ―――――――――O―――――――――                     K_y (flat triangle, ~172° at O)
+                                                         \
+                                                          ● (3,−1) share
+```
+
+**Why this arrangement passes the tag test.** Take a direction with s = 1.
+- If it is outside the aperture, h_{K_y} > 3/4, and y's own copies suffice.
+- If it is in or near the aperture, each share endpoint and D pair to at least 1 with P. So the three shares and the carry pass, and hence so does w. Each digit z_j is built to pass there as well, and then y = w + Σ z_j passes too.
+
+So the family is admissible: the "blinders" K_y cover every direction except the slit, and the shares cover the slit.
+
+**Where the gain comes from.** The extra digits are read through the profile F, and their contribution is measured by I_F = ∫ F dμ. As L₀ → ∞, this tends to
+
+> c₀ = ∫_Ω s dμ = ½ ∫₂³ dt/(1 + t²)^{3/2} = ½(3/√10 − 2/√5) ≈ 0.0271.
+
+Geometrically, c₀ is **the part of the unit segment's width that is seen through the aperture**: of the segment's total width 1, about 2.7% comes from the directions between 63.4° and 71.6°. Each extra digit gains about c₀ · log q, and the construction keeps a hundredth of that, giving e(T) ≥ (c₀ log q / 100) · A − o(A). (With μ = dθ/2, our numerical check gives W([O, D]) = 1 and ∫_Ω s dμ ≈ 0.02713. At L₀ = 10, an illustrative value only, since the paper's L₀ = m¹⁰ is enormous, I_F ≈ 0.037. The excess comes from the slivers, and it shrinks like 1/L₀.)
+
+**What varies, and the limiting shape.**
+- **L₀ = m¹⁰ → ∞.** The vertices of K_y fly off to infinity along the fixed directions (2, −1) and (−3, 1). The share endpoints fly off along (−2, 1) and (3, −1), offset by 2D. Rescaled by 1/L₀, the picture converges to one fixed shape: the triangle conv{O, (2, −1), (−3, 1)} and two segments to (−2, 1) and (3, −1). At that scale the unit segment [O, D] collapses to the point O. In the momentum plane the slivers shrink, and F converges to s on Ω and 0 elsewhere. So there are **two scales**:
+  - *unit scale:* D, D/100 and the segment [O, D], which supply tags and measure the digits;
+  - *scale L₀:* the blinders and the shares, which cut out the aperture.
+- **q (large but fixed).** Not geometric. It scales the gain by log q.
+- **m, A = ⌊√(log m)⌋, and N = ⌊m^{1+2ξ}⌋.** These set how many digit positions there are and how precisely each is built. Each digit position uses the *same* aperture and profile.
+- **The aperture's slopes [2, 3].** These are a fixed choice. As far as we can tell, any closed sector strictly inside the half-plane s > 0 would work, with c₀ its mass (ours).
+
+**Where multiplicity comes from: splitting directions.** This is the digit level. We have read only the section openings. The paper replaces Frobenius by an *angular* mechanism:
+- **Products split momenta.** A product of factors, seen in a direction P, splits P among the factors.
+- **Bands force an even split.** Each factor is a *packet*: a summand held on a polytope whose support function is large outside an assigned sector, so it can contribute only in a band of directions. If m horizontal momenta must sum to 1 and each is at most 1/m, then all of them equal 1/m. Then each factor contributes one tag, and the product has m tags.
+- **Low and high digits differ.** Low digits (j < N/2) use k = m such factors. High digits use k = q factors, plus an "angular clock" that supplies the missing tags through bit identities and windows of angular displacement.
+
+So the Stepanov multiplicity, "vanish to order m", becomes "a direction splits evenly into m pieces". The geometry of directions is what stands in for derivatives.
 
 **Compatibility.** The proof needs the functional as a function of leg positions. It uses a movement bound |p(T; x) − p(T; y)| ≤ Σ |xᵢ − yᵢ| log rᵢ, joint convexity in all leg positions, and homogeneity under dilation. The main ingredient, though, is compatibility across *places*: the same H, and the same local partners, for every tensor and every prime.
 
 **Side note: abc/Vojta and BSD.** Only the passages where (A) enters were read. The Vojta paper puts an auxiliary block index at one point, so that at each prime one can sum the blocks assigned to that prime. The comparison drives an obstruction lemma. Effectivity comes from a separate logical layer: proof search plus compactness, which produces a nonstandard point of infinite height that the tensor argument then rules out. The BSD rank paper takes "one geometric tensor functional and fixed local averages" from a companion paper's product formula, and uses those choices for every tensor in the comparison.
 
-*Read:* the introduction and outline of the ERH paper, the definition of e(T), and the statements of the two bounds. Not read: the proofs of either bound.
+*Read:* the introduction and outline of the ERH paper, the definition of e(T), the statements of the two bounds, the definitions of placed tensors and finite reads, the sections "Precision and the read profile" and "Sharing the difference" (the explicit configuration), and the openings of the digit-construction sections. The angles, numbers and sketch are ours, computed from the paper's formulas. Not read: the proofs of either bound, or the digit constructions beyond their openings.
 
 ### 8.3 Every spectral point at once: ω = 9/4
 
