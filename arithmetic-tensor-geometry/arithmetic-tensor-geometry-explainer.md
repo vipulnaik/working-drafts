@@ -81,6 +81,8 @@ These follow from the axioms alone:
 - **Monotone.** J ⊆ I implies Δ(J) ≤ Δ(I): restrict the extra legs to a single vector.
 - **Subadditive on overlapping sets.** If I ∩ J ≠ ∅ then Δ(I ∪ J) ≤ Δ(I) + Δ(J): from D_I(d) ⊗ D_J(d), project e_a ⊗ e_b to δ_{ab} e_a on a shared leg.
 
+**These Δ have a name.** A set function on finite sets that vanishes on singletons and satisfies Δ(A ∪ C) ≤ Δ(A ∪ B) + Δ(B ∪ C) whenever B is nonempty is a *diversity*, in the sense of Bryant and Tupper. Diversities generalise metrics from pairs to finite sets, and there is a substantial literature on them. The three conditions above imply this inequality: apply subadditivity to the overlapping sets A ∪ B and B ∪ C, then use monotonicity. So every admissible Δ is a (pseudo-)diversity, and "which Δ admit an F?" asks which diversities come from spectral points. Bryant and Tupper have reportedly reformulated parts of the G paper in these terms, as "spectral diversities"; we have not read that work.
+
 These are not sufficient. Two further necessary conditions, proved in the papers:
 - **Three legs.** Δ({1,2,3}) ≤ (Δ({1,2}) + Δ({2,3}) + Δ({1,3}))/2. See §3.
 - **Four legs (nonpositive curvature).** Write d(i, j) = Δ({i, j}). For any four legs A, B, C, D, d(A,C)² + d(B,D)² ≤ d(A,B)² + d(B,C)² + d(C,D)² + d(D,A)². For example, cut a square along its two midlines and add the two cut functions. Sides get 1 and diagonals get 2, so 8 ≤ 4 fails and no F exists.
@@ -577,6 +579,15 @@ The auxiliary geometry is still satisficed. For example, the sorting part closes
 
 ## 9. Context
 
+### 9.0 Other expositions
+
+As of 28 December 2026, the pieces most worth reading alongside this one:
+- **Muhammad Maaz, [An optimization view on tensor geometry](https://www.mmaaz.ca/writings/tensorgeometry.html).** This is the best entry point to the foundations. It treats asymptotic restriction as a conic program, with spectral points as Farkas-type certificates, and works numerical examples, including the 9/4 tripod value. It sketches the lower bound and the Riemann hypothesis only briefly. It complements our §§1–3, which take the axiomatic route instead.
+- **Tokuhiro Eto, [Reading OpenAI's Proof of the Extended Riemann Hypothesis](https://hexagonmath.org/2612.01637v1)** (Hexagon, 38 pages). An ERH-focused introduction, with a comparison to the Alpöge–Claude proof and an independent check of the Lean development. It likely goes deeper than our §8.2. By its own label it is primarily AI-generated, with only partial human understanding, so read it with care.
+- **The [Wikipedia article](https://en.wikipedia.org/wiki/Arithmetic_tensor_geometry)** for a gentle overview and timeline.
+
+We found no other piece that separates Δ from F as carefully, works through the small cases, or compares how the different proofs use the theory (§8). Those are the parts of this note most likely to add something.
+
 ### 9.1 What "cost" means
 
 Words like "price", "cost" and "too expensive" leave the limits implicit, as "small" does in analysis. A price is the log of a spectral value, so it is a statement per copy: after taking high tensor powers, and up to o(n). The arithmetic proofs add further limits that move together. In the ERH construction:
@@ -629,4 +640,4 @@ The RH paper for symmetric powers of elliptic curves (19 December) develops a *s
 
 *Not checked for §9:* the Lean proofs and builds; the meaning of "uniform, optimal to first order" in Alpöge's own words; the synthetic theory beyond abstracts and introductions.
 
-*Sources:* OpenAI, *Arithmetic tensor geometry*, *Euclidean geometry in the asymptotic spectrum of tensors*, *The extended Riemann hypothesis for Dedekind zeta functions*, and *The matrix multiplication exponent is nine fourths*, *An exponential bound for sunflowers*, *Vojta's conjecture and strong Bombieri–Lang*, *On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ*, *The abc conjecture*, *The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers*, and *Synthetic arithmetic cohomology* I–IV (github.com/openai/math, preprints, November–December 2026); Strassen's work on the asymptotic spectrum and support functionals (1987–1991); Christandl–Vrana–Zuiddam, *Universal points in the asymptotic spectrum of tensors* (arXiv:1709.07851); Sakabe–Doğan–Walter, *Strassen's support functionals coincide with the quantum functionals* (arXiv:2601.21553); Mochizuki–Fesenko–Hoshi–Minamide–Porowski, *Explicit estimates in inter-universal Teichmüller theory* (Kodai Math. J. 45, 2022); Zhou, arXiv:2503.14510; the MathOverflow thread on Alpöge's and Mochizuki's abc bounds (question 518514); the Alpöge–anonymous–Claude Lean edition (github.com/AndrewVSutherland/alpoge-anon-claude).
+*Sources:* OpenAI, *Arithmetic tensor geometry*, *Euclidean geometry in the asymptotic spectrum of tensors*, *The extended Riemann hypothesis for Dedekind zeta functions*, and *The matrix multiplication exponent is nine fourths*, *An exponential bound for sunflowers*, *Vojta's conjecture and strong Bombieri–Lang*, *On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ*, *The abc conjecture*, *The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers*, and *Synthetic arithmetic cohomology* I–IV (github.com/openai/math, preprints, November–December 2026); Strassen's work on the asymptotic spectrum and support functionals (1987–1991); Christandl–Vrana–Zuiddam, *Universal points in the asymptotic spectrum of tensors* (arXiv:1709.07851); Sakabe–Doğan–Walter, *Strassen's support functionals coincide with the quantum functionals* (arXiv:2601.21553); Mochizuki–Fesenko–Hoshi–Minamide–Porowski, *Explicit estimates in inter-universal Teichmüller theory* (Kodai Math. J. 45, 2022); Zhou, arXiv:2503.14510; the MathOverflow thread on Alpöge's and Mochizuki's abc bounds (question 518514); the Alpöge–anonymous–Claude Lean edition (github.com/AndrewVSutherland/alpoge-anon-claude); Bryant–Tupper, *Hyperconvexity and tight span theory for diversities* (Adv. Math. 231, 2012) for diversities; Maaz and Eto, as in §9.0.
