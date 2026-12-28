@@ -241,11 +241,13 @@ The robust form (Theorem 1.1 of *Arithmetic tensor geometry*) says the bound sur
 - **(G2) Euclidean prices.** Geometric Δ ⇒ F, compatibly over all finite point sets (§2). Also the G paper, Theorem 1.1.
 - **(A) The arithmetic comparison.** The two-error bound (§6) and an adelic *tensor product formula* built on it. This gives one geometric functional over a number field, plus matching local functionals at each finite place, satisfying Σ_w n_w(𝔼P_w(T) − H(T)) ≥ 0. Source: *Adelic comparison for tensors and Hodge filtrations* (11 Dec 2026), Theorem A.1, which we have not read. The ATG paper's own proofs use induction on the dimension of a Euclidean flat, so (A) apparently rests on (G2).
 
-| | input | configuration | what does the work |
-|---|---|---|---|
-| sunflowers | (G2) | one fixed planar placement for each r | tensor constructions bounding the cost of a column test |
-| ERH, abc/Vojta, BSD | (A) | the plane, with legs at many points that change as the construction grows | the product formula across places |
-| ω = 9/4 | (G1) | none chosen; every spectral space at once | excluding one configuration (the tripod), then compressing networks |
+| | input | configuration | what does the work | role of geometry |
+|---|---|---|---|---|
+| sunflowers | (G2) | one fixed planar placement for each r | tensor constructions bounding the cost of a column test | supporting, *satisficed*: only strict positivity of the global and local gaps matters, and their sizes only affect the base B_r |
+| ERH, abc/Vojta, BSD | (A) | the plane, with legs at many points that change as the construction grows | the product formula across places | supporting, satisficed more loosely still: a nonempty aperture of directions, with free thresholds |
+| ω = 9/4 | (G1) | none chosen; every spectral space at once | excluding one configuration (the tripod), then compressing networks | the main player, *optimised exactly*: the extremal configuration is sharp and unique, though auxiliary estimates are still satisficed |
+
+**Satisficing needs a rich geometry.** In the first two rows, any configuration with the right qualitative features works. That is possible only because the Euclidean price offers a continuum of directions and strictly convex widths, so that small positive gaps and narrow apertures can be arranged at all. A cut function, with widths only 0 or 1, cannot do this. What (G2) supplies to these proofs is flexibility, not a particular optimal shape. (This reading is ours. The evidence is collected in the subsections below.)
 
 ### 8.1 One functional, one configuration: the sunflower conjecture
 
@@ -369,6 +371,20 @@ The total cost per column is O(r³), and dividing by ρ, of order r⁻², gives
 
 The final exponent is a direct readout of the geometry: quadratic curvature makes both η and ρ of order t², and t is of order 1/r.
 
+#### Satisficing, not optimising
+
+Everything above is a choice that is merely good enough:
+- η = t²/4 sits safely below the curvature bound t²/2;
+- t is set by a simple formula;
+- the constant C in the filter bound is left unspecified.
+
+The bound comes out as O(r⁵) because of these choices, and better geometry within the same testing scheme might improve the exponent of r. When the paper did improve it, to a polynomial in log r, it changed the testing scheme instead (see "The polylogarithmic bound" below). So for the exponential bound itself, the geometry only needs ρ > 0 and every local gap g > 0.
+
+The constraint is that both gaps have to be positive *at once*, and that is easy to get wrong. Put the r groups at single points, say the vertices of a regular simplex. Each group then has width 0, so ρ = 1, as large as possible. But every test compares two single points, giving g = −d(P, T) < 0, so every test costs a constant per bit. The paper's three moves read as repairs:
+- giving only the anchors width makes the local gaps positive, at the cost of lowering ρ;
+- putting the satellites inside the anchors' hull makes the commonest rule a nearly free copy;
+- relying on curvature makes the remaining gaps small but positive.
+
 #### Why it has to be Euclidean (ours)
 
 A *cut function*, rank across one fixed split of the sites, is another simple spectral point, but its widths are only 0 or 1. You can arrange ρ > 0 with it, by putting groups on both sides of the cut. But a test across the cut has g ≤ 0, so its cost grows with the alphabet. The Euclidean price lets the gaps be small, positive, and tunable through positions, because width varies continuously and *strictly convexly*. That is plausibly why slice-rank and cut-style methods reached only partial sunflower results, while this one gets an exponential bound. The paper doesn't make this comparison; it is our inference.
@@ -470,6 +486,14 @@ Geometrically, c₀ is **the part of the unit segment's width that is seen throu
 - **m, A = ⌊√(log m)⌋, and N = ⌊m^{1+2ξ}⌋.** These set how many digit positions there are and how precisely each is built. Each digit position uses the *same* aperture and profile.
 - **The aperture's slopes [2, 3].** These are a fixed choice. As far as we can tell, any closed sector strictly inside the half-plane s > 0 would work, with c₀ its mass (ours).
 
+**How tight is the geometry? Hardly at all.** The ERH construction needs only qualitative features: blinders that cover every direction except one slit, shares that cover the slit, and a slit of positive width.
+- **Any positive c₀ wins.** The contradiction pits (c₀ log q / 100) · A − o(A) against o(1). As A → ∞, any c₀ > 0 suffices, and the factor 1/100 shows nobody tried to be tight.
+- **The thresholds are free parameters.** The paper's corollary "Depth and angular budget" states that a factor of 2 in its budget condition can be replaced by any fixed τ′ > 0, with the final copies at vD for any 0 < v ≤ (3/4)τ. So the position D/100 and the slack in the 3/4 threshold are conveniences.
+- **L₀ = m¹⁰ is just "large enough"** to make the slivers next to the aperture negligible.
+- **The aperture's slopes [2, 3]** are, as far as we can tell, an arbitrary choice of a nonempty sector inside s > 0 (ours; the paper doesn't comment).
+
+The geometry is therefore satisficed even more loosely than in the sunflower proof. That fits the constants of §9.2: choices made only to be positive and large enough, fed through limits that move together, give tower-sized constants.
+
 **Where multiplicity comes from: splitting directions.** This is the digit level. We have read only the section openings. The paper replaces Frobenius by an *angular* mechanism:
 - **Products split momenta.** A product of factors, seen in a direction P, splits P among the factors.
 - **Bands force an even split.** Each factor is a *packet*: a summand held on a polytope whose support function is large outside an assigned sector, so it can contribute only in a band of directions. If m horizontal momenta must sum to 1 and each is at most 1/m, then all of them equal 1/m. Then each factor contributes one tag, and the product has m tags.
@@ -520,7 +544,15 @@ The lower bound ω ≥ 9/4 uses (G1). It never cites the Euclidean existence the
 
 **The contradiction.** Batcher's sorting network gives a distinctness test of size O(n_w · w²). Fix η < σ and apply compression J > 2/γ times. The size per exterior bit, x_j, satisfies x_{j+1} ≤ h^{−γ} x_j + h^η, which ends at O(w^η). That contradicts (U2), since η < σ. Finite specialization extends the result from finite fields to all fields.
 
-**Why exactly 9/4.** The same configuration is extremal on both sides. The tripod gives the lower bound through (U1). The bound t ≥ D_*(a) gives the upper bound, ω ≤ 9/4, as in §4.
+**Why exactly 9/4: here the geometry is optimised, not satisficed.** The same configuration is extremal on both sides. The tripod gives the lower bound through (U1). The bound t ≥ D_*(a) gives the upper bound, ω ≤ 9/4, as in §4.
+
+Nothing here has slack. The paper's corollary on extremal prices states that at every scale-one spectral point maximising the value of n × n matrix multiplication, all three wire lengths are exactly 3/4. Equivalently, all three tripod arms are 3/8, because equality in the arithmetic–harmonic mean bound forces equal arms. Such a point exists, and it gives the a × b × c multiplication tensor the value (abc)^{3/4}. Consequences:
+- **Rectangular bounds:** asymptotic rank at least max{ab, bc, ca, (abc)^{3/4}};
+- **the dual exponent:** 1/2 ≤ α ≤ 2/3.
+
+This is optimisation in the strongest sense: a sharp, unique extremal geometry that is the content of the theorem.
+
+The auxiliary geometry is still satisficed. For example, the sorting part closes an estimate with the numerical margin (1/√2 + 0.04)²/(1 − q^{−1/2}) < 3/4. So even in 9/4, only the central configuration is exact.
 
 **What is conditional, and what survives.** By line count, roughly 60% of the paper lives under the hypothesis ω < 9/4. This is the odd-order pattern: build a detailed theory of a world that turns out not to exist. It differs in two ways. The hypothetical is a property of the whole spectrum, not a single minimal counterexample. And the middle reads as a chain of reductions, "fast multiplication ⇒ cheap gadgets ⇒ cheap sorting ⇒ compression", each of which constructs something concrete. Once ω = 9/4 is proved, the conditional theorems become vacuous. What survives is the unconditional half above, and possibly the techniques of the middle, if they can be restated assuming cheap sphere tensors directly or quantitatively in 9/4 − ω. As with Feit–Thompson, the methods may outlast the theorem they served.
 
@@ -535,6 +567,7 @@ The lower bound ω ≥ 9/4 uses (G1). It never cites the Euclidean existence the
 - **A single configuration can be enough** for a famous conjecture, as sunflowers show. The geometry gives a cost gap for sharing, and the work lies in making the tests cheap.
 - **Compatibility across places** turns the functional into a height with a product formula. This drives the arithmetic results.
 - **Compatibility across all spectral points**, meaning the geometry of the whole spectrum, drives the 9/4 result. There the Euclidean theorem is a sibling result, not an input.
+- **Satisficed versus optimised geometry.** In the sunflower and arithmetic proofs, geometry only has to make certain gaps strictly positive, so any good-enough configuration works and the constants show it. In 9/4, the extremal geometry is the answer and is pinned down exactly. Only there does the geometry carry the result rather than support it.
 - **Conditional versus unconditional.** The sunflower and arithmetic proofs use only unconditional statements about real objects, and the contradiction comes from comparing two bounds. The 9/4 proof develops a large conditional theory of a world where ω < 9/4. That theory becomes vacuous once the theorem is proved.
 
 *Not checked for §8:* the source of the ports dichotomy; the proof of (A); how far abc/Vojta and BSD use the movement and convexity bounds; and the circuit lower-bound papers (Hamiltonian cycle, permanent), which may use larger configurations.
