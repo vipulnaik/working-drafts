@@ -4,7 +4,7 @@ Human note by Vipul Naik: I discussed OpenAI's arithmetic tensor geometry framew
 
 Document from Claude follows.
 
-*Informal notes from a conversation, December 2026. Not for wide circulation. Based on the introductions of OpenAI's "Arithmetic tensor geometry" (11 Dec 2026), its ERH and matrix-multiplication companions, and the directory descriptions of Alpöge's Lean development. Revised 27 December 2026 by Claude (Opus 5.6) after checking against the introductions and selected statements of "Arithmetic tensor geometry", "Euclidean geometry in the asymptotic spectrum of tensors" and "The matrix multiplication exponent is nine fourths". Revised again the same day to add §8, after reading the introductions and main statements of the 9/4, ERH and sunflower papers, plus targeted passages of the Vojta and BSD papers. Revised a third time the same day to add §9 and to rewrite §8 after reading the relevant definitions in the sunflower, ERH and 9/4 papers, after reading the abc paper's main theorem, the abstracts of the synthetic arithmetic cohomology papers, and the statements and directory descriptions of the Alpöge–anonymous–Claude Lean edition. The main proofs have not been checked. Statements marked (ours) are our own derivations.*
+*Informal notes from a conversation, December 2026. Not for wide circulation. Based on the introductions of OpenAI's "Arithmetic tensor geometry" (11 Dec 2026), its ERH and matrix-multiplication companions, and the directory descriptions of Alpöge's Lean development. Revised 27 December 2026 by Claude (Opus 5.6) after checking against the introductions and selected statements of "Arithmetic tensor geometry", "Euclidean geometry in the asymptotic spectrum of tensors" and "The matrix multiplication exponent is nine fourths". Revised again the same day to add §8, after reading the introductions and main statements of the 9/4, ERH and sunflower papers, plus targeted passages of the Vojta and BSD papers. Revised a third time the same day to add §9 and to rewrite §8 after reading the relevant definitions in the sunflower, ERH and 9/4 papers. Revised on 30 December 2026 to add §7.1, the account of Alpöge's Definition and the gln catalogue in §9.3, and §9.5, after reading the abc paper's main theorem, the abstracts of the synthetic arithmetic cohomology papers, and the statements and directory descriptions of the Alpöge–anonymous–Claude Lean edition. The main proofs have not been checked. Statements marked (ours) are our own derivations.*
 
 ---
 
@@ -232,6 +232,38 @@ The robust form (Theorem 1.1 of *Arithmetic tensor geometry*) says the bound sur
   For the equilateral triangle the exponent is 2/3. For a 3-4-5 triangle it is 5/6. For collinear points it is 1, and the gain disappears. The gain is asymptotic in d: for the equilateral quantum functional, φ = (3/2^{2/3}) · (d − 1)^{2/3} ≈ 1.89 · (d − 1)^{2/3}, which at d = 3 is exactly 3.
 - **The existence proof is indirect.** It does not write F down. It assumes that Euclidean spaces are realisable only up to some largest dimension, uses the resulting obstruction to compress networks, and reaches a contradiction.
 - **The likely open question underneath:** which set functions Δ admit an F, per configuration or as compatible families? Geometric ones and single cuts do, the tripod does too, and the curvature inequality in §2 rules out many others. At k = 3 the answer below the geometric slice is tied to ω, as in §4.
+
+### 7.1 Four analogies for F
+
+None of these is in the papers, but each makes some aspect of F easier to hold in mind (ours).
+
+**1. exp(F) is the spectral point, a generalised rank.** Normalise so that Δ(all) = 1. Then exp(F) = φ is monotone, multiplies under ⊗ and adds under ⊕, and gives a label of size d shared on I the value d^{w(I)}. It is an effective size, in which shared labels count fractionally according to the geometry. Examples:
+- for k = 2, φ is rank;
+- for the little Coppersmith–Winograd tensor in the equilateral case, φ ≈ 1.89 · (d − 1)^{2/3}, well below every cut rank d;
+- for matrix multiplication, φ(⟨n,n,n⟩) = n^{(a+b+c)/t}.
+
+φ obeys the rules of a *partition function*: it adds over disjoint state spaces and multiplies over independent systems. F = log φ is then the analogue of free energy. The papers work with F because tensor powers become sums, and because the geometry becomes linear: a wire's price is its length.
+
+**2. "Given Δ, find F" is an extension problem.** Δ is F restricted to the diagonal tensors. So the question is whether a logarithm prescribed on a small subsemiring extends to a monotone logarithm on everything. Comparable problems:
+- extending a valuation from a subring to a field (Chevalley);
+- extending a character from a subgroup;
+- Hahn–Banach.
+
+On the diagonal it resembles prescribing log p on the primes. But the semiring of tensors is not free, because restriction imposes inequalities, and the conditions of §2 are those obstructions. The 9/4 proof runs the other way: it starts from an arbitrary F and reads off its Δ.
+
+**3. Prices are like divisors.** A divisor is a logarithm located at points: div(f) = Σ ord_P(f) · P. Over a number field, the Arakelov divisor of n is Σ_p v_p(n) · [p] − log |n| · [∞], and its degree is zero by the product formula. ATG's local functionals at each finite place, together with H at infinity, behave like the components of an "arithmetic divisor of a tensor". The tensor product formula of §8 plays the role of the degree constraint. Two differences:
+- it is an *inequality*, closer to positivity statements than to an identity;
+- prices are real and asymptotic, closer to ℝ-divisors and to volumes of line bundles, lim h⁰(mL)/(mⁿ/n!), than to integral divisors.
+
+The Arakelov degree bounds in Alpöge's edition and the synthetic intersection theory of §9.4 both point this way.
+
+**4. Realizing Δ is like realizing a divisor by a function.** On the Riemann sphere, every degree-zero divisor is the divisor of a function. On a curve of genus g ≥ 1, a divisor is principal exactly when its image in the Jacobian vanishes, which is an obstruction invisible locally. Here:
+- the conditions of §2 play the role of "degree zero";
+- the curvature inequality and t ≤ (a + b + c)/2 play the role of the Abel–Jacobi condition;
+- geometric Δ are the Riemann-sphere case, where everything is realisable;
+- the tripod is realisable but non-geometric, and the midline-cut example is not realisable.
+
+The analogy breaks in an interesting place. ATG's obstructions are inequalities, and no complete list is known. At k = 3 the answer below the geometric slice is tied to ω, so this problem's "Jacobian" is, at k = 3, the matrix multiplication problem. The existence proofs are also indirect, unlike Weierstrass products.
 
 ---
 
@@ -634,10 +666,44 @@ Alpöge's November proof of GRH for Dirichlet L-functions is different. As descr
 
 The edition's machine-made identifier names are unreliable, by its own account. The descriptions above come from the editors' written summaries, which carry confidence ratings. The README points to lsernau/abc-lean as a more readable rewrite.
 
+**What Alpöge has said.** Alpöge wrote that he and an anonymous colleague obtained the abc-type results, heavily using Claude, "a couple days after grh". His GRH proof had been worked out between 6 October and 16 November and announced on 20 November. He announced the abc results on 7 December, with statements only. On 12 December he sent the full proofs to Andrew Sutherland, with all names scrambled, and the readable edition followed. OpenAI's Riemann and abc manuscripts describe their approach as independent and make no priority claim.
+
+On 18 December Alpöge described the key idea, which he calls "The Definition", as a usable notion of multiplicity for integers: what polynomials get from derivatives. He linked it to the theta lifts of his GRH proof, which stood in for Stepanov's multiplicity, and said it made an abc proof in the style of Mason–Stothers possible. Mason–Stothers is abc for polynomials, proved with derivatives. That places The Definition in the long line of attempts to "differentiate over ℤ": Fermat quotients, Buium's p-derivations, δ-rings, prisms. Some commentary calls it an "absolute shtuka", but we have not found that name in his own words.
+
+He withheld The Definition because of concern that it "could accelerate cryptographic research". On 8 December Anthropic changed its usage policy to forbid using Claude to develop new ways to break widely used cryptography. Everything above is reconstructed from the Lean edition, not from The Definition itself. Tokuhiro Eto's unrefereed analysis argues that, on integral tensors, Alpöge's arithmetic relation coincides with OpenAI's two-error preorder, so that the two frameworks share their core.
+
+**A larger anonymous catalogue.** A 65-page LLM-written catalogue of an anonymously submitted Lean development, about 1.2 million declarations ("gln"), claims far more:
+- reciprocity and functoriality for GLₙ over number fields, via a Langlands-type group D_F over the Galois group;
+- the Ramanujan and Selberg conjectures, strong Artin, RH for automorphic L-functions, Sato–Tate, and Fontaine–Mazur-type criteria;
+- the section conjecture and Grothendieck–Katz;
+- effective abc and Zilber–Pink.
+
+Its visible mechanism for RH and reciprocity is not ATG's. It uses a "large model of the integers" with a *flow*, whose Frobenius elements have position log p, reminiscent of Deninger's conjectured dynamical system for Spec ℤ. Its "points are zeros" construction is a Hilbert space of rational points on y² = x³ − x, normed by Néron–Tate height, whose multiplicities are bounded by orders of zeros, with positivity from a cup pairing. It also has a section on shtukas. This is the Weil and Hilbert–Pólya style rather than Stepanov's.
+
+There are links to Alpöge's edition. Its relative abc constant, T₃(((r+3)!)^{80(r+1)}(n+2)^{r+1}), matches his statement exactly, and its four-index "crossing tensor" lower bound matches his edition's dyadic cycle bound. It plausibly shares a lineage with that work, so tensor machinery likely sits under its abc results. Whether anything ATG-equivalent sits under its Langlands results is unknown from the catalogue. The catalogue itself notes that the proofs were not rebuilt and the axioms were not audited, and that its statements concern the repository's own models, whose faithfulness to the customary conjectures is the central question.
+
 ### 9.4 What builds on ATG
 
 The RH paper for symmetric powers of elliptic curves (19 December) develops a *synthetic arithmetic intersection theory*. It intersects analogues of Frobenius graphs on the putative surface Spec ℤ ×_{𝔽₁} Spec ℤ without constructing that surface, working with the data that projection to one factor would give. The four *Synthetic arithmetic cohomology* papers (25 December) build a cohomology theory and a Riemann–Roch formula on it, and prove the full BSD formula. They name ATG as one of their two arithmetic inputs. So the new layer packages ATG's choices in geometric terms, closer to Weil's proof of RH for curves than to Stepanov's, but does not replace it.
 
-*Not checked for §9:* the Lean proofs and builds; the meaning of "uniform, optimal to first order" in Alpöge's own words; the synthetic theory beyond abstracts and introductions.
+### 9.5 Testing the proofs: fake integers
 
-*Sources:* OpenAI, *Arithmetic tensor geometry*, *Euclidean geometry in the asymptotic spectrum of tensors*, *The extended Riemann hypothesis for Dedekind zeta functions*, and *The matrix multiplication exponent is nine fourths*, *An exponential bound for sunflowers*, *Vojta's conjecture and strong Bombieri–Lang*, *On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ*, *The abc conjecture*, *The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers*, and *Synthetic arithmetic cohomology* I–IV (github.com/openai/math, preprints, November–December 2026); Strassen's work on the asymptotic spectrum and support functionals (1987–1991); Christandl–Vrana–Zuiddam, *Universal points in the asymptotic spectrum of tensors* (arXiv:1709.07851); Sakabe–Doğan–Walter, *Strassen's support functionals coincide with the quantum functionals* (arXiv:2601.21553); Mochizuki–Fesenko–Hoshi–Minamide–Porowski, *Explicit estimates in inter-universal Teichmüller theory* (Kodai Math. J. 45, 2022); Zhou, arXiv:2503.14510; the MathOverflow thread on Alpöge's and Mochizuki's abc bounds (question 518514); the Alpöge–anonymous–Claude Lean edition (github.com/AndrewVSutherland/alpoge-anon-claude); Bryant–Tupper, *Hyperconvexity and tight span theory for diversities* (Adv. Math. 231, 2012) for diversities; Maaz and Eto, as in §9.0.
+There is only one ℤ, so one cannot vary it and watch a proof break. One can instead test a proof against objects that share some of ℤ's structure but not all of it. A correct proof must fail on any such object known to violate the conclusion.
+
+**What ATG uses about ℤ.** From the ERH outline and the two-error theorem (§6, §8.2), three things:
+1. *The product formula, as an inequality between places.* A nonzero integer satisfies |n|_∞ · |n|₂ ≥ 1, so it cannot be both small and highly divisible by 2. The two-error theorem is the tensor version of exactly this.
+2. *Auxiliary objects built by subtraction.* The Vandermonde ∏(y_j − y_i), whose divisibility by p comes from the ring map ℤ → 𝔽_p, and Fermat congruences at q.
+3. *The Euler product and the explicit formula*, which turn a zero off the line into an excess of primes.
+
+**How the fakes fare.**
+- **The Davenport–Heilbronn function** has a functional equation of Dirichlet type but no Euler product, and it has zeros off the critical line. ATG cannot start, since there is no prime sum for a zero to make large. That is the right outcome.
+- **Beurling generalised integers** are all products of an arbitrary sequence 1 < p₁ ≤ p₂ ≤ … → ∞, equivalently the values of a completely multiplicative function sending the k-th prime to p_k. They keep unique factorisation and an Euler product but have no addition. Diamond, Montgomery and Vorhauer built such a system whose integers are very regularly distributed, N(x) = κx + O(x^θ) with θ < 1, yet whose zeta function has infinitely many zeros on a curve σ = 1 − a/log t, so RH fails. Multiplicative structure alone therefore cannot imply RH. In a Beurling system the multiplicative half of the product formula holds automatically, but differences of generalised integers are not generalised integers. So ATG breaks at ingredient 2, where it uses addition, which is exactly where it should.
+- **The parity pair** (barrier note): it agrees with the primes on linear statistics, which are what RH is about. It is relevant to twin-prime-type problems, not to RH.
+
+**The limit of the test.** ATG's real input is a discrete ring inside its completions, with a product formula. By the Artin–Whaples theorem, fields with such a product formula are exactly the global fields, the number fields and function fields, and ATG applies to both. So there are no "fake global fields" to test against. The fakes confirm that the method uses both the Euler product and addition. Finer questions, about which properties of global fields each step uses, need the Lean dependency graphs, which record exactly which lemmas each step invokes.
+
+*This subsection is our analysis of the outlines, not a check of the proofs.*
+
+*Not checked for §9:* the Lean proofs and builds; the gln catalogue's source and its GaussianModel definitions; the meaning of "uniform, optimal to first order" in Alpöge's own words; the synthetic theory beyond abstracts and introductions.
+
+*Sources:* OpenAI, *Arithmetic tensor geometry*, *Euclidean geometry in the asymptotic spectrum of tensors*, *The extended Riemann hypothesis for Dedekind zeta functions*, and *The matrix multiplication exponent is nine fourths*, *An exponential bound for sunflowers*, *Vojta's conjecture and strong Bombieri–Lang*, *On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ*, *The abc conjecture*, *The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers*, and *Synthetic arithmetic cohomology* I–IV (github.com/openai/math, preprints, November–December 2026); Strassen's work on the asymptotic spectrum and support functionals (1987–1991); Christandl–Vrana–Zuiddam, *Universal points in the asymptotic spectrum of tensors* (arXiv:1709.07851); Sakabe–Doğan–Walter, *Strassen's support functionals coincide with the quantum functionals* (arXiv:2601.21553); Mochizuki–Fesenko–Hoshi–Minamide–Porowski, *Explicit estimates in inter-universal Teichmüller theory* (Kodai Math. J. 45, 2022); Zhou, arXiv:2503.14510; the MathOverflow thread on Alpöge's and Mochizuki's abc bounds (question 518514); the Alpöge–anonymous–Claude Lean edition (github.com/AndrewVSutherland/alpoge-anon-claude); Bryant–Tupper, *Hyperconvexity and tight span theory for diversities* (Adv. Math. 231, 2012) for diversities; Maaz and Eto, as in §9.0; Diamond–Montgomery–Vorhauer, *Beurling primes with large oscillation* (Math. Ann. 334, 2006); the anonymous "gln" catalogue ("Automorphic forms and arithmetic geometry: a catalogue of the results in gln").
